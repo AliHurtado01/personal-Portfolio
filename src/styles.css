@@ -98,20 +98,20 @@
   .humano { @apply space-y-4 p-6 text-base text-texto-2 sm:p-8 sm:text-lg; }
   .humano b { @apply text-texto; }
 
-  /* Foto con un anillo en órbita y una pequeña estrella girando */
-  .foto-orbita { @apply relative m-0 size-[180px] justify-self-center lg:mt-16 lg:size-[220px] lg:justify-self-start; }
-  .foto-orbita img {
-    @apply size-full rounded-full border-4 border-cielo-0 object-cover;
-    box-shadow: 0 0 0 2px var(--color-naranja), 0 0 45px rgb(250 90 0 / 0.35);
+  /* Foto completa en un marco redondeado, con un marco discontinuo y una estrella que parpadea */
+  .foto-marco { @apply relative m-0 size-[260px] justify-self-center lg:mt-16 lg:justify-self-start; }
+  .foto-marco img {
+    @apply size-full rounded-3xl border-4 border-cielo-0 object-cover;
+    box-shadow: 0 0 0 2px var(--color-naranja), 0 0 45px rgb(250 90 0 / 0.3);
   }
-  .orbita {
-    @apply pointer-events-none absolute -inset-3.5 rounded-full border border-dashed;
+  .marco {
+    @apply pointer-events-none absolute -inset-3 rounded-[2rem] border border-dashed;
     border-color: rgb(255 255 255 / 0.18);
-    animation: girar 16s linear infinite;
   }
-  .satelite {
-    @apply absolute -top-1 left-1/2 -ml-1 size-2 rounded-full bg-white;
+  .destello {
+    @apply absolute -top-4 -right-4 size-2 rounded-full bg-white;
     box-shadow: 0 0 8px 2px rgb(255 255 255 / 0.8), 0 0 16px 4px rgb(255 140 66 / 0.6);
+    animation: parpadeo 2.6s ease-in-out infinite;
   }
 
   /* ---------- LÍNEA DE TIEMPO ---------- */
@@ -227,8 +227,9 @@
   }
 }
 
-@keyframes girar {
-  to { transform: rotate(360deg); }
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.6); }
 }
 
 @keyframes entrada {

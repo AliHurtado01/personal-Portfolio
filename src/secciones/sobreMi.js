@@ -8,16 +8,17 @@ const ICONO_CODIGO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none
 const ICONO_PERSONA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
 
 // <picture>: el navegador elige el primer formato que entienda (WebP) y,
-// con srcset + sizes, el tamaño justo: 200 px en pantallas normales, 400 px en retina.
+// con srcset + sizes, el tamaño justo: 300 px en pantallas normales, 600 px en retina.
 // width/height evitan que la página "salte" mientras carga la imagen.
 const foto = (alt) => `
-  <figure class="foto-orbita">
+  <figure class="foto-marco">
     <picture>
-      <source type="image/webp" srcset="/docs/foto-200.webp 200w, /docs/foto-400.webp 400w" sizes="(min-width: 1024px) 220px, 180px" />
-      <img src="/docs/foto-400.jpg" srcset="/docs/foto-200.jpg 200w, /docs/foto-400.jpg 400w" sizes="(min-width: 1024px) 220px, 180px"
-           alt="${alt}" width="400" height="400" loading="lazy" decoding="async" />
+      <source type="image/webp" srcset="/docs/foto-300.webp 300w, /docs/foto-600.webp 600w" sizes="(min-width: 1024px) 260px, 260px" />
+      <img src="/docs/foto-600.jpg" srcset="/docs/foto-300.jpg 300w, /docs/foto-600.jpg 600w" sizes="(min-width: 1024px) 260px, 260px"
+           alt="${alt}" width="600" height="600" loading="lazy" decoding="async" />
     </picture>
-    <span class="orbita" aria-hidden="true"><span class="satelite"></span></span>
+    <span class="marco" aria-hidden="true"></span>
+    <span class="destello" aria-hidden="true"></span>
   </figure>`;
 
 export function pintarSobreMi(textos) {
@@ -26,7 +27,7 @@ export function pintarSobreMi(textos) {
   document.getElementById('sobre-mi').innerHTML = `
     <p class="etiqueta">${s.etiqueta}</p>
     <h2 class="titulo-seccion">${s.titulo}</h2>
-    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[220px_minmax(0,1fr)]">
+    <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
       ${foto(s.altFoto)}
       <div>
         <div class="toggle">
