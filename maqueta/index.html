@@ -107,7 +107,7 @@
 
   /* ============ CONSTELACIÓN ============ */
   .constelacion-caja { position: relative; height: 560px; background: radial-gradient(circle at 50% 40%, var(--cielo-2), var(--cielo-0) 75%); border: 1px solid var(--linea); border-radius: 20px; overflow: hidden; }
-  #constelacion { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  #constelacion { width: 100%; height: 100%; display: block; }
   .tooltip {
     position: absolute; pointer-events: none; z-index: 3; max-width: 240px;
     background: rgba(11, 16, 34, .95); border: 1px solid var(--naranja); border-radius: 10px;
@@ -200,6 +200,32 @@
   #contacto .sub { color: var(--texto-2); max-width: 520px; margin: 0 auto 2rem; }
   .contacto-botones { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 
+  /* ============ CURSOR ESTELAR ============
+     Solo con ratón (pointer: fine). En móvil/tablet no hay cursor que sustituir. */
+  .cursor-estrella, .cursor-halo, #estela { position: fixed; pointer-events: none; z-index: 9999; display: none; }
+  @media (pointer: fine) {
+    body.cursor-activo, body.cursor-activo a, body.cursor-activo button { cursor: none; }
+    body.cursor-activo input { cursor: text; }
+    body.cursor-activo .cursor-estrella, body.cursor-activo .cursor-halo, body.cursor-activo #estela { display: block; }
+  }
+  #estela { inset: 0; width: 100%; height: 100%; }
+  /* El núcleo: un punto blanco brillante (la estrella) */
+  .cursor-estrella {
+    top: 0; left: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 8px 2px rgba(255, 255, 255, .8), 0 0 18px 4px rgba(255, 140, 66, .45);
+  }
+  /* El halo: un anillo que persigue a la estrella con algo de retraso */
+  .cursor-halo {
+    top: 0; left: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .35);
+    transition: width .25s, height .25s, margin .25s, border-color .25s, background .25s;
+  }
+  .cursor-halo.sobre-enlace {
+    width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    border-color: var(--naranja); background: rgba(250, 90, 0, .08);
+  }
+  .cursor-halo.pulsado { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+
   footer { text-align: center; padding: 3rem 1rem; color: var(--texto-2); font-size: .85rem; border-top: 1px solid var(--linea); }
   kbd { font-family: var(--mono); border: 1px solid var(--linea); border-radius: 4px; padding: 0 .35rem; }
 
@@ -257,7 +283,7 @@
 
     <span class="k">private final</span> <span class="t">String</span> base       = <span class="s">"La Palma, España"</span>;
     <span class="k">private final</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; erasmus = <span class="t">List</span>.<span class="f">of</span>(<span class="s">"Irlanda"</span>, <span class="s">"Francia"</span>);
-    <span class="k">private</span>       <span class="t">String</span> estudiando = <span class="s">"Especialización en Ciberseguridad"</span>; <span class="c">// en curso</span>
+    <span class="k">private</span>       <span class="t">String</span> estudiando = <span class="s">"Máster de FP en Ciberseguridad"</span>; <span class="c">// en curso</span>
 
     <span class="k">private final</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; stack = <span class="t">List</span>.<span class="f">of</span>(
         <span class="s">"Java"</span>, <span class="s">"Laravel"</span>, <span class="s">"JavaScript"</span>, <span class="s">"MySQL"</span>, <span class="s">"Flutter"</span>
@@ -274,7 +300,7 @@
     <div class="humano">
       <p>Soy desarrollador full stack y vivo en <b>La Palma</b>, la isla donde me he formado y que considero mi casa.</p>
       <p>Empecé por los <b>sistemas y las redes</b> y acabé enganchado al <b>desarrollo web</b>. Mi lenguaje de cabecera es <b>Java</b>, y trabajo a gusto con Laravel, JavaScript y MySQL.</p>
-      <p>He vivido dos Erasmus: el primero en <b>Irlanda</b>, durante el ciclo de sistemas, y el segundo en <b>Francia</b>, donde di el salto al móvil: construí con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play. Ahora estoy cursando una <b>especialización en Ciberseguridad</b>, para sumar la seguridad a todo lo que construyo.</p>
+      <p>He vivido dos Erasmus: el primero en <b>Irlanda</b>, durante el ciclo de sistemas, y el segundo en <b>Francia</b>, donde di el salto al móvil: construí con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play. Ahora estoy cursando el <b>Máster de FP en Ciberseguridad</b>, para sumar la seguridad a todo lo que construyo.</p>
       <p>Mi regla es simple: si no sé hacer algo, lo investigo hasta que funciona.</p>
     </div>
   </div>
@@ -468,12 +494,13 @@ const habilidades = [
   { id: 'Linux',         grupo: 'sistemas', nivel: 0.7,  nota: 'Administración de sistemas, terminal y servidores.' },
   { id: 'Redes',         grupo: 'sistemas', nivel: 0.7,  nota: 'Configuración de redes LAN/WAN y servicios de red.' },
   { id: 'Git',           grupo: 'sistemas', nivel: 0.7,  nota: 'Control de versiones, ramas y trabajo en equipo con GitHub.' },
-  { id: 'Ciberseguridad',grupo: 'sistemas', nivel: 0.5,  nota: 'Especialización en curso: hardening, análisis de vulnerabilidades y respuesta ante incidentes.' },
-  { id: 'Asistentes IA', grupo: 'ia',       nivel: 0.7,  nota: 'Programación asistida con IA (Copilot, Claude, ChatGPT) revisando siempre lo que se genera.' },
-  { id: 'N8N',           grupo: 'ia',       nivel: 0.6,  nota: 'Automatización de flujos e integración entre servicios.' },
-  { id: 'Chatbots',      grupo: 'ia',       nivel: 0.6,  nota: 'Chatbots de atención al cliente en producción.' },
-  { id: 'Agentes IA',    grupo: 'ia',       nivel: 0.5,  nota: 'Flujos con modelos de lenguaje que consultan datos y ejecutan acciones.' },
-  { id: 'Prompting',     grupo: 'ia',       nivel: 0.6,  nota: 'Diseño de prompts e instrucciones para obtener resultados fiables de un LLM.' },
+  { id: 'Ciberseguridad',grupo: 'sistemas', nivel: 0.55, nota: 'Máster de FP en curso: bastionado de redes y sistemas, hacking ético, análisis forense y normativa.' },
+  { id: 'Python',        grupo: 'sistemas', nivel: 0.5,  nota: 'Scripting y automatización de tareas de seguridad en el máster.' },
+  { id: 'IA generativa', grupo: 'ia',       nivel: 0.75, nota: 'Herramienta de trabajo diaria (Claude, ChatGPT...) para programar, automatizar y crear contenido, revisando siempre el resultado.' },
+  { id: 'N8N',           grupo: 'ia',       nivel: 0.6,  nota: 'Flujos automatizados que conectan servicios, APIs y modelos de IA.' },
+  { id: 'Chatbots',      grupo: 'ia',       nivel: 0.6,  nota: 'Chatbots de atención al cliente en producción (Fiordland Travels).' },
+  { id: 'Prompting',     grupo: 'ia',       nivel: 0.6,  nota: 'Instrucciones claras y con contexto para obtener resultados fiables de un modelo.' },
+  { id: 'Vídeo con IA',  grupo: 'ia',       nivel: 0.5,  nota: 'Edición y producción de vídeo apoyada en herramientas de IA.' },
 ];
 // Enlaces entre estrellas: dentro del grupo y algunos "puentes" entre grupos
 const enlaces = [
@@ -481,8 +508,9 @@ const enlaces = [
   ['JavaScript','HTML/CSS'],['HTML/CSS','Tailwind'],['JavaScript','Vue'],['JavaScript','React'],
   ['Flutter','Dart'],['Flutter','Riverpod'],['Flutter','Firebase'],
   ['Linux','Redes'],['Linux','Git'],['Redes','Ciberseguridad'],['Linux','Ciberseguridad'],
-  ['Asistentes IA','Prompting'],['Prompting','Agentes IA'],['Agentes IA','N8N'],['N8N','Chatbots'],['Chatbots','Agentes IA'],
-  ['API REST','JavaScript'],['N8N','API REST'],['Firebase','Agentes IA'],
+  ['Python','Ciberseguridad'],['Python','Linux'],
+  ['IA generativa','Prompting'],['IA generativa','N8N'],['IA generativa','Vídeo con IA'],['N8N','Chatbots'],['Prompting','Chatbots'],
+  ['API REST','JavaScript'],['N8N','API REST'],['Python','IA generativa'],
 ];
 
 (function constelacion() {
@@ -625,8 +653,8 @@ const experiencia = [
     desc: 'Automatizaciones con N8N y chatbots conversacionales que redujeron los tiempos de respuesta al cliente.' },
 ];
 const formacion = [
-  { periodo: '2026 – actualidad', titulo: 'Curso de Especialización en Ciberseguridad en Entornos de las TI', lugar: 'IES José María Pérez Pulido', enCurso: true,
-    desc: 'Máster de FP: seguridad de sistemas y redes, hacking ético, análisis forense y respuesta ante incidentes.' },
+  { periodo: '2026 – actualidad', titulo: 'Máster de Formación Profesional en Ciberseguridad', lugar: 'IES José María Pérez Pulido', enCurso: true,
+    desc: 'Bastionado de redes y sistemas, hacking ético, análisis forense, normativa de ciberseguridad y Python.' },
   { periodo: '2023 – 2026', titulo: 'Técnico Superior en Desarrollo de Aplicaciones Web', lugar: 'IES José María Pérez Pulido',
     desc: 'Java, bases de datos, desarrollo frontend y backend con Laravel, despliegue de aplicaciones.' },
   { periodo: '2020 – 2022', titulo: 'Técnico en Sistemas Microinformáticos y Redes', lugar: 'IES Villa de Mazo',
@@ -688,7 +716,7 @@ pintarHitos('lista-formacion', formacion);
   <span class="acento">contacto</span>    cómo encontrarme
   <span class="acento">clear</span>       limpiar pantalla
   <span class="acento">exit</span>        cerrar terminal`,
-    whoami: () => 'Ali Hurtado · Desarrollador Full Stack · Java ☕ · Ciberseguridad en curso 🔐',
+    whoami: () => 'Ali Hurtado · Desarrollador Full Stack · Java ☕ · Máster de FP en Ciberseguridad (en curso) 🔐',
     skills: () => Object.entries(grupos).map(([k, g]) =>
       `${g.nombre.padEnd(16)} ${habilidades.filter(h => h.grupo === k).map(h => h.id).join(', ')}`).join('\n'),
     experiencia: () => experiencia.map(e => `• ${e.titulo} — ${e.lugar.replace(/<[^>]+>/g, '')}`).join('\n'),
@@ -729,6 +757,103 @@ pintarHitos('lista-formacion', formacion);
   document.addEventListener('keydown', e => {
     if ((e.key === 'º' || e.key === '`') && document.activeElement !== entrada) { e.preventDefault(); term.classList.contains('abierta') ? cerrar() : abrir(); }
   });
+})();
+</script>
+<!-- ================= CURSOR ESTELAR ================= -->
+<canvas id="estela" aria-hidden="true"></canvas>
+<div class="cursor-halo" aria-hidden="true"></div>
+<div class="cursor-estrella" aria-hidden="true"></div>
+
+<script>
+/* =========================================================
+   7. CURSOR ESTELAR
+   - La estrella va EXACTAMENTE donde está el ratón.
+   - El halo la persigue con "lerp" (interpolación lineal): en cada frame
+     recorre un % de la distancia que le falta → movimiento suave y elástico.
+   - Al moverte sueltas "polvo de estrellas" que se apaga poco a poco.
+   - Al hacer clic, explota una pequeña lluvia de chispas.
+   ========================================================= */
+(function cursorEstelar() {
+  // Solo si hay ratón de verdad y el usuario no ha pedido menos movimiento
+  if (!matchMedia('(pointer: fine)').matches || reducirMovimiento) return;
+  document.body.classList.add('cursor-activo');
+
+  const estrella = document.querySelector('.cursor-estrella');
+  const halo = document.querySelector('.cursor-halo');
+  const canvas = document.getElementById('estela');
+  const ctx = canvas.getContext('2d');
+
+  let raton = { x: innerWidth / 2, y: innerHeight / 2 };
+  let posHalo = { ...raton };
+  let particulas = [];
+  const COLORES = ['#ffffff', '#ffd9b8', '#ff8c42', '#fa5a00'];
+
+  function ajustarCanvas() {
+    const dpr = devicePixelRatio || 1;
+    canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  ajustarCanvas(); addEventListener('resize', ajustarCanvas);
+
+  function crearParticula(x, y, fuerza = 0.6) {
+    const angulo = Math.random() * Math.PI * 2;
+    const velocidad = Math.random() * fuerza;
+    particulas.push({
+      x, y,
+      vx: Math.cos(angulo) * velocidad,
+      vy: Math.sin(angulo) * velocidad + 0.15,          // cae un poquito, como polvo
+      r: Math.random() * 1.6 + 0.4,
+      vida: 1,
+      decaimiento: 0.015 + Math.random() * 0.02,
+      color: COLORES[Math.floor(Math.random() * COLORES.length)],
+    });
+  }
+
+  addEventListener('mousemove', e => {
+    // Distancia recorrida desde el último evento: más rápido = más polvo
+    const dist = Math.hypot(e.clientX - raton.x, e.clientY - raton.y);
+    raton = { x: e.clientX, y: e.clientY };
+    estrella.style.transform = `translate(${raton.x}px, ${raton.y}px)`;
+    const cantidad = Math.min(3, Math.floor(dist / 12));
+    for (let i = 0; i < cantidad; i++) crearParticula(raton.x, raton.y);
+  });
+
+  addEventListener('mousedown', () => {
+    halo.classList.add('pulsado');
+    for (let i = 0; i < 18; i++) crearParticula(raton.x, raton.y, 3.2);   // explosión
+  });
+  addEventListener('mouseup', () => halo.classList.remove('pulsado'));
+
+  // Delegación de eventos: UN listener en el documento en vez de uno por enlace.
+  // closest() sube por el árbol del DOM buscando un elemento "clicable".
+  const CLICABLES = 'a, button, .proyecto, .parada, .toggle button';
+  document.addEventListener('mouseover', e => {
+    halo.classList.toggle('sobre-enlace', !!e.target.closest(CLICABLES));
+  });
+
+  // Ocultar al salir de la ventana
+  document.addEventListener('mouseleave', () => { estrella.style.opacity = halo.style.opacity = 0; });
+  document.addEventListener('mouseenter', () => { estrella.style.opacity = halo.style.opacity = 1; });
+
+  function animar() {
+    // LERP: avanzamos un 18 % de la distancia que falta en cada frame
+    posHalo.x += (raton.x - posHalo.x) * 0.18;
+    posHalo.y += (raton.y - posHalo.y) * 0.18;
+    halo.style.transform = `translate(${posHalo.x}px, ${posHalo.y}px)`;
+
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of particulas) {
+      p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.vida -= p.decaimiento;
+      if (p.vida <= 0) continue;                         // ya apagada: no la dibujamos (radio negativo = error)
+      ctx.globalAlpha = p.vida;
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * p.vida, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    particulas = particulas.filter(p => p.vida > 0);     // limpiamos las que ya se apagaron
+    requestAnimationFrame(animar);
+  }
+  requestAnimationFrame(animar);
 })();
 </script>
 </body>
