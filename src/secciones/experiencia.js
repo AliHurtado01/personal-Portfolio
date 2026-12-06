@@ -17,7 +17,6 @@ function pintarHitos(hitos, textoEnCurso) {
 export function pintarExperiencia(t) {
   const e = t.experiencia;
   document.getElementById('experiencia').innerHTML = `
-    <p class="etiqueta">${e.etiqueta}</p>
     <h2 class="titulo-seccion">${e.titulo}</h2>
     <div class="grid gap-12 md:grid-cols-2">
       <div>

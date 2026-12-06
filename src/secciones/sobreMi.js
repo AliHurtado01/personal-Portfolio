@@ -25,7 +25,6 @@ export function pintarSobreMi(textos) {
   const s = textos.sobreMi;
   const esHumano = modo === 'humano';
   document.getElementById('sobre-mi').innerHTML = `
-    <p class="etiqueta">${s.etiqueta}</p>
     <h2 class="titulo-seccion">${s.titulo}</h2>
     <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
       ${foto(s.altFoto)}

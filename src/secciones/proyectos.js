@@ -23,7 +23,6 @@ export function pintarProyectos(t) {
     .join('');
 
   document.getElementById('proyectos').innerHTML = `
-    <p class="etiqueta">${p.etiqueta}</p>
     <h2 class="titulo-seccion">${p.titulo}</h2>
     <div class="grid gap-6 lg:grid-cols-3">${tarjetas}</div>
     <a class="github-card" href="${urlGithub}" target="_blank" rel="noopener">
