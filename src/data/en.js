@@ -16,7 +16,7 @@ export default {
   },
   hero: {
     pre: '// FULL STACK DEVELOPER',
-    lema: 'I build web and mobile applications end to end.<br>Solid backends, polished interfaces and security by design.',
+    lema: 'I turn technical challenges into complete web and mobile applications,<br>with clean code and security by design.',
     verProyectos: 'View projects',
     descargarCv: 'Download CV',
     pista: '↓ scroll · move your mouse',
@@ -47,10 +47,9 @@ export default {
     }
 }`,
     parrafos: [
-      "I'm a full stack developer based on the island of <b>La Palma</b> (Canary Islands).",
-      "I started out in <b>systems and networking</b> and ended up hooked on <b>web development</b>. My go-to language is <b>Java</b>, and I'm comfortable with Laravel, JavaScript and MySQL.",
-      "I've done two Erasmus placements: the first in <b>Ireland</b>, during my systems course, and the second in <b>France</b>, where I moved into mobile: I built an app from scratch with Flutter and Dart and published it on the App Store and Google Play. I'm currently studying a <b>Vocational Master's in Cybersecurity</b>, to bring security into everything I build.",
-      "I speak Spanish (native) and English (<b>certified B2</b>). My rule is simple: if I don't know how to do something, I research it until it works.",
+      "I'm a full stack developer based in <b>La Palma</b> (Canary Islands). I started out in <b>systems and networking</b> and ended up hooked on <b>web development</b>: my go-to language is <b>Java</b>, and I'm comfortable with Laravel, JavaScript and MySQL.",
+      "During my Erasmus in <b>France</b> I moved into mobile: I built an app from scratch with Flutter and Dart and published it on the App Store and Google Play. I'm now studying a <b>Vocational Master's in Cybersecurity</b> to bring security into everything I build.",
+      "I speak Spanish (native) and English (<b>certified B2</b>). If I don't know how to do something, I research it until it works.",
     ],
   },
   experiencia: {
@@ -67,15 +66,15 @@ export default {
         desc: 'Built the Dealheure app from scratch with Flutter, Dart and Riverpod: geolocation, Google Maps and Firebase. Published on the App Store and Google Play.',
       },
       {
-        periodo: 'Mar 2024 – Jun 2024',
+        periodo: 'Feb 2024 – Jun 2024',
         titulo: 'Web Development Intern',
-        lugar: 'Fiordland Travels · Spain',
+        lugar: 'Fiordland Travel · Spain',
         desc: 'Automations with N8N and conversational chatbots that reduced customer response times.',
       },
     ],
     estudios: [
       {
-        periodo: '2026 – present',
+        periodo: '2026 – 2027',
         titulo: "Vocational Master's in Cybersecurity",
         lugar: 'IES José María Pérez Pulido',
         enCurso: true,
@@ -88,7 +87,13 @@ export default {
         desc: 'Java, databases, frontend and backend development with Laravel, application deployment.',
       },
       {
-        periodo: '2020 – 2022',
+        periodo: '2025 – 2026',
+        titulo: "Full Stack Developer Career Track",
+        lugar: 'CoderHouse',
+        desc: "Online programme in JavaScript, React and backend programming.",
+      },
+      {
+        periodo: '2021 – 2023',
         titulo: 'Technician in Microcomputer Systems and Networks',
         lugar: 'IES Villa de Mazo',
         desc: 'Windows and Linux operating systems, local networks, hardware and IT security. Included an Erasmus placement in Ireland.',
@@ -125,7 +130,7 @@ export default {
       react: 'Components, props and hooks in SPAs.',
       iaGenerativa: 'Everyday work tool (Claude, ChatGPT...) for coding, automating and creating content, always reviewing the output.',
       n8n: 'Automated workflows connecting services, APIs and AI models.',
-      chatbots: 'Customer service chatbots in production (Fiordland Travels).',
+      chatbots: 'Customer service chatbots in production (Fiordland Travel).',
       prompting: 'Clear, context-rich instructions to get reliable results from a model.',
       videoIa: 'Video editing and production supported by AI tools.',
       linux: 'System administration, command line and servers.',

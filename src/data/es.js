@@ -16,7 +16,7 @@ export default {
   },
   hero: {
     pre: '// DESARROLLADOR FULL STACK',
-    lema: 'Desarrollo aplicaciones web y móviles de principio a fin.<br>Backend sólido, interfaces cuidadas y seguridad desde el diseño.',
+    lema: 'Convierto retos técnicos en aplicaciones web y móviles completas,<br>con código limpio y seguridad desde el diseño.',
     verProyectos: 'Ver proyectos',
     descargarCv: 'Descargar CV',
     pista: '↓ scroll · mueve el ratón',
@@ -47,10 +47,9 @@ export default {
     }
 }`,
     parrafos: [
-      'Soy desarrollador full stack con base en la isla de <b>La Palma</b> (Canarias).',
-      'Empecé por los <b>sistemas y las redes</b> y acabé enganchado al <b>desarrollo web</b>. Mi lenguaje de cabecera es <b>Java</b>, y trabajo a gusto con Laravel, JavaScript y MySQL.',
-      'He vivido dos Erasmus: el primero en <b>Irlanda</b>, durante el ciclo de sistemas, y el segundo en <b>Francia</b>, donde di el salto al móvil: construí con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play. Ahora estoy cursando el <b>Máster de FP en Ciberseguridad</b>, para sumar la seguridad a todo lo que construyo.',
-      'Hablo español (nativo) e inglés (<b>B2 certificado</b>). Mi regla es simple: si no sé hacer algo, lo investigo hasta que funciona.',
+      "Soy desarrollador full stack en <b>La Palma</b> (Canarias). Empecé por los <b>sistemas y las redes</b> y acabé enganchado al <b>desarrollo web</b>: mi lenguaje de cabecera es <b>Java</b>, y trabajo a gusto con Laravel, JavaScript y MySQL.",
+      "En mi Erasmus en <b>Francia</b> di el salto al móvil: creé con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play. Ahora curso el <b>Máster de FP en Ciberseguridad</b> para sumar la seguridad a todo lo que construyo.",
+      "Hablo español (nativo) e inglés (<b>B2 certificado</b>). Si no sé hacer algo, lo investigo hasta que funciona.",
     ],
   },
   experiencia: {
@@ -67,15 +66,15 @@ export default {
         desc: 'App Dealheure desde cero con Flutter, Dart y Riverpod: geolocalización, Google Maps y Firebase. Publicada en App Store y Google Play.',
       },
       {
-        periodo: 'Mar 2024 – Jun 2024',
+        periodo: 'Feb 2024 – Jun 2024',
         titulo: 'Becario de Desarrollo Web',
-        lugar: 'Fiordland Travels · España',
+        lugar: 'Fiordland Travel · España',
         desc: 'Automatizaciones con N8N y chatbots conversacionales que redujeron los tiempos de respuesta al cliente.',
       },
     ],
     estudios: [
       {
-        periodo: '2026 – actualidad',
+        periodo: '2026 – 2027',
         titulo: 'Máster de Formación Profesional en Ciberseguridad',
         lugar: 'IES José María Pérez Pulido',
         enCurso: true,
@@ -88,7 +87,13 @@ export default {
         desc: 'Java, bases de datos, desarrollo frontend y backend con Laravel, despliegue de aplicaciones.',
       },
       {
-        periodo: '2020 – 2022',
+        periodo: '2025 – 2026',
+        titulo: "Carrera de Desarrollador Full Stack",
+        lugar: 'CoderHouse',
+        desc: "Formación online en JavaScript, React y programación backend.",
+      },
+      {
+        periodo: '2021 – 2023',
         titulo: 'Técnico en Sistemas Microinformáticos y Redes',
         lugar: 'IES Villa de Mazo',
         desc: 'Sistemas operativos Windows y Linux, redes locales, hardware y seguridad informática. Incluyó una movilidad Erasmus en Irlanda.',
@@ -120,7 +125,7 @@ export default {
       react: 'Componentes, props y hooks en aplicaciones SPA.',
       iaGenerativa: 'Herramienta de trabajo diaria (Claude, ChatGPT...) para programar, automatizar y crear contenido, revisando siempre el resultado.',
       n8n: 'Flujos automatizados que conectan servicios, APIs y modelos de IA.',
-      chatbots: 'Chatbots de atención al cliente en producción (Fiordland Travels).',
+      chatbots: 'Chatbots de atención al cliente en producción (Fiordland Travel).',
       prompting: 'Instrucciones claras y con contexto para obtener resultados fiables de un modelo.',
       videoIa: 'Edición y producción de vídeo apoyada en herramientas de IA.',
       linux: 'Administración de sistemas, terminal y servidores.',

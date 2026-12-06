@@ -16,7 +16,7 @@ export default {
   },
   hero: {
     pre: '// FULL-STACK-ENTWICKLER',
-    lema: 'Ich entwickle Web- und Mobile-Anwendungen von A bis Z.<br>Solides Backend, durchdachte Oberflächen und Security by Design.',
+    lema: 'Ich verwandle technische Herausforderungen in vollständige Web- und Mobile-Anwendungen –<br>mit sauberem Code und Security by Design.',
     verProyectos: 'Projekte ansehen',
     descargarCv: 'Lebenslauf herunterladen',
     pista: '↓ scrollen · Maus bewegen',
@@ -47,10 +47,9 @@ export default {
     }
 }`,
     parrafos: [
-      'Ich bin Full-Stack-Entwickler mit Sitz auf der Insel <b>La Palma</b> (Kanarische Inseln).',
-      'Angefangen habe ich mit <b>Systemen und Netzwerken</b>, hängen geblieben bin ich bei der <b>Webentwicklung</b>. Meine Lieblingssprache ist <b>Java</b>, und ich arbeite gern mit Laravel, JavaScript und MySQL.',
-      'Ich war zweimal mit Erasmus im Ausland: zuerst in <b>Irland</b> während meiner Systemausbildung, dann in <b>Frankreich</b>, wo ich in die mobile Entwicklung eingestiegen bin: Mit Flutter und Dart habe ich eine App von Grund auf entwickelt und im App Store und bei Google Play veröffentlicht. Derzeit absolviere ich einen <b>berufsbildenden Master in Cybersicherheit</b>, um Sicherheit in alles einzubringen, was ich baue.',
-      'Ich spreche Spanisch (Muttersprache) und Englisch (<b>zertifiziertes B2</b>). Meine Regel ist einfach: Wenn ich etwas nicht kann, recherchiere ich, bis es funktioniert.',
+      "Ich bin Full-Stack-Entwickler auf <b>La Palma</b> (Kanarische Inseln). Angefangen habe ich mit <b>Systemen und Netzwerken</b>, hängen geblieben bin ich bei der <b>Webentwicklung</b>: Meine Lieblingssprache ist <b>Java</b>, und ich arbeite gern mit Laravel, JavaScript und MySQL.",
+      "Bei meinem Erasmus in <b>Frankreich</b> bin ich in die mobile Entwicklung eingestiegen: Mit Flutter und Dart habe ich eine App von Grund auf entwickelt und im App Store und bei Google Play veröffentlicht. Jetzt absolviere ich einen <b>berufsbildenden Master in Cybersicherheit</b>, um Sicherheit in alles einzubringen, was ich baue.",
+      "Ich spreche Spanisch (Muttersprache) und Englisch (<b>zertifiziertes B2</b>). Wenn ich etwas nicht kann, recherchiere ich, bis es funktioniert.",
     ],
   },
   experiencia: {
@@ -67,15 +66,15 @@ export default {
         desc: 'Entwicklung der App Dealheure von Grund auf mit Flutter, Dart und Riverpod: Geolokalisierung, Google Maps und Firebase. Veröffentlicht im App Store und bei Google Play.',
       },
       {
-        periodo: 'März 2024 – Juni 2024',
+        periodo: 'Feb. 2024 – Juni 2024',
         titulo: 'Webentwicklungs-Praktikant',
-        lugar: 'Fiordland Travels · Spanien',
+        lugar: 'Fiordland Travel · Spanien',
         desc: 'Automatisierungen mit N8N und Chatbots, die die Antwortzeiten im Kundenservice verkürzt haben.',
       },
     ],
     estudios: [
       {
-        periodo: '2026 – heute',
+        periodo: '2026 – 2027',
         titulo: 'Berufsbildender Master in Cybersicherheit',
         lugar: 'IES José María Pérez Pulido',
         enCurso: true,
@@ -88,7 +87,13 @@ export default {
         desc: 'Java, Datenbanken, Frontend- und Backend-Entwicklung mit Laravel, Deployment von Anwendungen.',
       },
       {
-        periodo: '2020 – 2022',
+        periodo: '2025 – 2026',
+        titulo: "Karriereprogramm Full-Stack-Entwickler",
+        lugar: 'CoderHouse',
+        desc: "Online-Weiterbildung in JavaScript, React und Backend-Programmierung.",
+      },
+      {
+        periodo: '2021 – 2023',
         titulo: 'Techniker für Mikrocomputersysteme und Netzwerke',
         lugar: 'IES Villa de Mazo',
         desc: 'Windows- und Linux-Betriebssysteme, lokale Netzwerke, Hardware und IT-Sicherheit. Inklusive Erasmus-Aufenthalt in Irland.',
@@ -125,7 +130,7 @@ export default {
       react: 'Komponenten, Props und Hooks in SPAs.',
       iaGenerativa: 'Tägliches Arbeitswerkzeug (Claude, ChatGPT...) zum Programmieren, Automatisieren und Erstellen von Inhalten – das Ergebnis prüfe ich immer.',
       n8n: 'Automatisierte Workflows, die Dienste, APIs und KI-Modelle verbinden.',
-      chatbots: 'Kundenservice-Chatbots im Produktiveinsatz (Fiordland Travels).',
+      chatbots: 'Kundenservice-Chatbots im Produktiveinsatz (Fiordland Travel).',
       prompting: 'Klare Anweisungen mit Kontext für verlässliche Ergebnisse eines Modells.',
       videoIa: 'Videobearbeitung und -produktion mit KI-Werkzeugen.',
       linux: 'Systemadministration, Kommandozeile und Server.',
