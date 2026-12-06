@@ -1,70 +1,68 @@
-# **👨‍💻 Portfolio Personal \- Ali Hurtado**
+# 🌌 Portfolio · Ali Hurtado
 
-Un portfolio web personal desarrollado con enfoque **Mobile-First**, utilizando **JavaScript Vanilla** para la renderización dinámica y **Tailwind CSS** para un diseño moderno y adaptable.
+Portfolio personal con estética de **cielo nocturno**, inspirado en el cielo de La Palma. Está disponible en 4 idiomas (ES · EN · FR · DE) y se publica en [alihurtado.com](https://alihurtado.com).
 
-## **🚀 Características Principales**
+## ✨ Características
 
-Este proyecto cumple con los criterios de Desarrollo Web en Entorno Cliente y Diseño de Interfaces, implementando:
+- **Cielo estrellado con parallax** en la portada, dibujado con Canvas.
+- **"Sobre mí" en modo código o modo humano**: una clase Java con resaltado de sintaxis hecho a mano.
+- **Constelación de habilidades**: cada tecnología es una estrella. Su tamaño indica el dominio, y al pasar el ratón o tocarla se ve una nota.
+- **Línea de tiempo** de experiencia y formación, animada al hacer scroll.
+- **Datos en vivo de GitHub**, guardados en caché 6 horas para no agotar el límite de la API.
+- **Cursor estelar** con estela de partículas (solo en dispositivos con ratón).
+- **Terminal oculta**: se abre con <kbd>º</kbd> o <kbd>`</kbd> y acepta `help`, `whoami`, `skills`, `lang en`…
+- **Accesibilidad**: respeta `prefers-reduced-motion`, tiene foco visible con teclado y textos alternativos.
+- **Rendimiento**: las animaciones se pausan cuando no están en pantalla.
 
-* **🎨 Diseño Responsive & Mobile-First:** Maquetación fluida utilizando **Flexbox** y **Grid** de Tailwind CSS.  
-* **🌗 Selector de Tema (Dark/Light):** \- **Modo Oscuro:** Paleta profesional en tonos *Slate* y *Blue Tech*.  
-  * **Modo Claro:** Paleta cálida en tonos *Beige*, *Café* y *Ámbar* para mejorar la legibilidad diurna.  
-  * Persistencia de preferencia de usuario mediante localStorage.  
-* **⚡ Renderizado Dinámico:** Todo el contenido (perfil, experiencia, proyectos) se inyecta mediante **JavaScript** a partir de una estructura de datos JSON (Objetos y Arrays).  
-* **📂 Gestión de Archivos:** Descarga directa de CV y visualización optimizada de imágenes.  
-* **✨ Micro-interacciones:** Efectos de *hover*, transiciones suaves y estados activos en la navegación.
+## 🛠️ Tecnologías
 
-## **🛠️ Tecnologías Utilizadas**
+- **Vite** para el servidor de desarrollo y el empaquetado.
+- **Tailwind CSS 4**, compilado: solo se genera el CSS que se usa.
+- **JavaScript vanilla** (módulos ES), sin frameworks.
+- **Canvas API** para el cielo, la constelación y el cursor.
+- **Netlify** para el despliegue automático.
 
-## **📂 Estructura del Proyecto**
+## 📂 Estructura
 
-El proyecto mantiene una separación clara entre estructura, lógica y datos:
+```
+├── index.html              # Esqueleto de la página (sin textos)
+├── public/docs/            # CVs, favicon y foto (se copian tal cual)
+├── src/
+│   ├── main.js             # Punto de entrada: conecta todo
+│   ├── styles.css          # Tailwind + tema + componentes
+│   ├── i18n.js             # Idiomas (patrón observador)
+│   ├── data/
+│   │   ├── es.js en.js fr.js de.js   # TODOS los textos, uno por idioma
+│   │   ├── perfil.js                 # Datos personales y proyectos
+│   │   └── constelacion.js           # Estrellas, grupos y conexiones
+│   ├── secciones/          # Una función por sección que pinta su HTML
+│   ├── efectos/            # Cielo, constelación, cursor, terminal, GitHub...
+│   └── utils/              # Escapar HTML, resaltar Java, bucles de animación
+└── netlify.toml            # Configuración de build para Netlify
+```
 
-/  
-├── 📄 index.html      \# Estructura base y configuración de Tailwind  
-├── 📄 app.js          \# Lógica de renderizado, eventos y control del tema  
-├── 📄 data.js         \# "Base de datos" local con toda la info del portfolio  
-├── 📄 README.md       \# Documentación del proyecto  
-└── 📁 docs/           \# Archivos estáticos  
-    ├── 🖼️ photo.jpeg  \# Foto de perfil  
-    └── 📄 cv.pdf      \# Archivo de Currículum para descargar
+## ⚙️ Desarrollo
 
-## **⚙️ Instalación y Uso**
+Requiere **Node.js 20 o superior**.
 
-Este proyecto no requiere dependencias de Node.js ni procesos de compilación complejos. Funciona directamente en el navegador.
+```bash
+npm install      # instalar dependencias (solo la primera vez)
+npm run dev      # servidor local con recarga instantánea → http://localhost:5173
+npm run build    # genera la versión de producción en dist/
+npm run preview  # sirve dist/ para comprobarla antes de publicar
+```
 
-1. **Clonar el repositorio:**  
-   git clone \[https://github.com/AliHurtado01/personal-portfolio.git\](https://github.com/AliHurtado01/personal-portfolio.git)
+## 🔧 Cómo editar
 
-2. Abrir el proyecto:  
-   Navega a la carpeta y abre el archivo index.html en tu navegador favorito.  
-   Recomendado: Usar la extensión "Live Server" en VS Code para ver los cambios en tiempo real.
+| Quiero cambiar… | Archivo |
+|---|---|
+| Un texto | `src/data/es.js` (y los otros idiomas) |
+| Una habilidad o su tamaño | `src/data/constelacion.js` (+ su nota en cada idioma) |
+| Un proyecto | `src/data/perfil.js` (+ sus textos en cada idioma) |
+| Colores | bloque `@theme` en `src/styles.css` |
+| Un comando de la terminal | objeto `comandos` en `src/efectos/terminal.js` |
 
-## **🔧 Personalización**
+## 📬 Contacto
 
-El proyecto está diseñado para ser fácilmente editable sin tocar el HTML ni la lógica compleja.
-
-### **1\. Cambiar la Información**
-
-Edita el archivo data.js. Allí encontrarás el objeto misDatos:
-
-const misDatos \= {  
-  nombre: "Tu Nombre",  
-  titulo: "Tu Título",  
-  // ... edita los arrays de estudios, experiencia y proyectos  
-};
-
-### **2\. Cambiar los Colores**
-
-Los colores están definidos en la configuración de Tailwind dentro del \<head\> de index.html:
-
-* Modifica dark-bg, tech-accent, etc., para el modo oscuro.  
-* Modifica light-bg, light-accent, etc., para el modo claro.
-
-## **📬 Contacto**
-
-**Ali Hurtado** \- Desarrollador Web Full Stack & SMR
-
-* 🐱 GitHub: [AliHurtado01](https://www.google.com/search?q=https://github.com/AliHurtado01)  
-* 💼 LinkedIn: [Ali Hurtado](https://www.google.com/search?q=https://linkedin.com/in/ali-hurtado-a5a32a1b7)  
-* 📧 Email: alihurtado16@gmail.com
+- GitHub: [AliHurtado01](https://github.com/AliHurtado01)
+- LinkedIn: [Ali Hurtado](https://linkedin.com/in/ali-hurtado-a5a32a1b7)
