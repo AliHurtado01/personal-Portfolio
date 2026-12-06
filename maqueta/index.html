@@ -87,6 +87,7 @@
   /* ============ SOBRE MÍ: código / humano ============ */
   .toggle { display: inline-flex; background: var(--cielo-1); border: 1px solid var(--linea); border-radius: 999px; padding: 4px; margin-bottom: 1.5rem; }
   .toggle button {
+    display: inline-flex; align-items: center; gap: .45rem;
     background: none; border: 0; color: var(--texto-2); padding: .45rem 1rem; border-radius: 999px;
     cursor: pointer; font-size: .9rem;
   }
@@ -159,6 +160,53 @@
   #terminal input { flex: 1; background: none; border: 0; outline: 0; color: var(--texto); font: inherit; }
   .acento { color: var(--naranja-suave); }
 
+  /* ============ EXPERIENCIA Y FORMACIÓN (línea de tiempo) ============ */
+  .columnas-tiempo { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  @media (max-width: 860px) { .columnas-tiempo { grid-template-columns: 1fr; } }
+  .columnas-tiempo h3.titulo-col { font-family: var(--mono); font-size: .9rem; color: var(--texto-2); font-weight: 500; margin-bottom: 1.2rem; }
+  .linea-tiempo { position: relative; padding-left: 1.8rem; }
+  /* La línea vertical "crece" (scaleY 0 → 1) cuando la sección entra en pantalla */
+  .linea-tiempo::before {
+    content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--naranja), transparent);
+    transform: scaleY(0); transform-origin: top; transition: transform 1.4s ease .2s;
+  }
+  .visible .linea-tiempo::before { transform: scaleY(1); }
+  .hito { position: relative; margin-bottom: 1.6rem; }
+  .hito::before {
+    content: ""; position: absolute; left: calc(-1.8rem + 1px); top: 6px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--cielo-0); border: 2px solid var(--naranja);
+  }
+  .hito.en-curso::before { background: var(--naranja); box-shadow: 0 0 0 5px rgba(250, 90, 0, .2); }
+  .hito .periodo { font-family: var(--mono); font-size: .75rem; color: var(--naranja-suave); }
+  .hito h4 { font-size: 1.05rem; margin: .15rem 0; }
+  .hito .lugar { font-size: .85rem; color: var(--texto); opacity: .75; }
+  .hito p { color: var(--texto-2); font-size: .9rem; margin-top: .35rem; }
+  .chip { display: inline-block; font-family: var(--mono); font-size: .7rem; padding: .1rem .5rem; border-radius: 999px; margin-left: .4rem; vertical-align: middle; }
+  .chip.curso { background: rgba(250, 90, 0, .15); color: var(--naranja-suave); border: 1px solid rgba(250, 90, 0, .4); }
+  .pendiente { border: 1px dashed #5c6385; border-radius: 8px; padding: .2rem .5rem; color: #8a90ad; font-style: italic; }
+
+  /* ============ GITHUB ============ */
+  .proyecto .repo { display: inline-block; margin-top: .6rem; font-size: .8rem; font-family: var(--mono); color: var(--texto); text-decoration: none; opacity: .8; }
+  .proyecto .repo:hover { color: var(--naranja-suave); opacity: 1; }
+  .proyecto .repo.privado { color: var(--texto-2); opacity: .6; }
+  .github-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    margin-top: 2.5rem; padding: 1.4rem 1.6rem; border-radius: 16px; text-decoration: none;
+    background: linear-gradient(120deg, #10162d, #1a1230); border: 1px solid var(--linea); transition: border-color .25s, transform .25s;
+  }
+  .github-card:hover { border-color: var(--naranja); transform: translateY(-3px); }
+  .github-card .gh-izq { display: flex; align-items: center; gap: 1rem; }
+  .github-card svg { width: 40px; height: 40px; fill: var(--texto); }
+  .github-card .gh-stats { font-family: var(--mono); font-size: .8rem; color: var(--texto-2); }
+  .github-card .gh-ir { color: var(--naranja-suave); font-weight: 600; }
+
+  /* ============ CONTACTO ============ */
+  #contacto { text-align: center; }
+  #contacto h2 { font-size: clamp(2.2rem, 6vw, 4rem); }
+  #contacto .sub { color: var(--texto-2); max-width: 520px; margin: 0 auto 2rem; }
+  .contacto-botones { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
   footer { text-align: center; padding: 3rem 1rem; color: var(--texto-2); font-size: .85rem; border-top: 1px solid var(--linea); }
   kbd { font-family: var(--mono); border: 1px solid var(--linea); border-radius: 4px; padding: 0 .35rem; }
 
@@ -175,8 +223,10 @@
   <div class="logo">ali<span>.</span>hurtado</div>
   <ul>
     <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
     <li><a href="#habilidades">Habilidades</a></li>
     <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
   </ul>
   <button class="btn-terminal" id="abrir-terminal" title="También con la tecla º o `">&gt;_ terminal</button>
 </nav>
@@ -191,10 +241,10 @@
   <div class="hero-texto">
     <p class="pre">// DESARROLLADOR FULL STACK</p>
     <h1>Ali <span>Hurtado</span></h1>
-    <p class="lema">Desde La Palma, construyendo para la web y el móvil.<br>Java de corazón, Flutter de Erasmus.</p>
+    <p class="lema">Construyo para la web y el móvil.<br>Java de corazón, Flutter de Erasmus.</p>
     <div class="hero-ctas">
       <a class="btn primario" href="#proyectos">Ver proyectos</a>
-      <a class="btn secundario" href="#">Descargar CV</a>
+      <a class="btn secundario" href="../docs/CV Ali Hurtado.pdf" download>Descargar CV</a>
     </div>
   </div>
   <p class="scroll-hint">↓ scroll · mueve el ratón</p>
@@ -205,15 +255,16 @@
   <p class="etiqueta">01 · sobre mí</p>
   <h2>El código habla por mí… o casi</h2>
   <div class="toggle" role="tablist">
-    <button class="activo" data-modo="codigo">&lt;/&gt; Modo código</button>
-    <button data-modo="humano">🙂 Modo humano</button>
+    <button class="activo" data-modo="codigo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> Modo código</button>
+    <button data-modo="humano"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg> Modo humano</button>
   </div>
   <div class="panel" id="panel-sobre-mi">
     <div class="panel-barra"><span class="punto"></span><span class="punto"></span><span class="punto"></span><span class="nombre-archivo">AliHurtado.java</span></div>
 <pre class="codigo"><span class="k">public class</span> <span class="t">AliHurtado</span> <span class="k">extends</span> <span class="t">Desarrollador</span> {
 
-    <span class="k">private final</span> <span class="t">String</span> base    = <span class="s">"La Palma, España"</span>;
-    <span class="k">private final</span> <span class="t">String</span> erasmus = <span class="s">"Francia → Flutter & Dart"</span>;
+    <span class="k">private final</span> <span class="t">String</span> base       = <span class="s">"La Palma, España"</span>;
+    <span class="k">private final</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; erasmus = <span class="t">List</span>.<span class="f">of</span>(<span class="s">"Irlanda"</span>, <span class="s">"Francia"</span>);
+    <span class="k">private</span>       <span class="t">String</span> estudiando = <span class="s">"Especialización en Ciberseguridad"</span>; <span class="c">// en curso</span>
 
     <span class="k">private final</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; stack = <span class="t">List</span>.<span class="f">of</span>(
         <span class="s">"Java"</span>, <span class="s">"Laravel"</span>, <span class="s">"JavaScript"</span>, <span class="s">"MySQL"</span>, <span class="s">"Flutter"</span>
@@ -229,17 +280,34 @@
 }</pre>
     <div class="humano">
       <p>Soy desarrollador full stack y vivo en <b>La Palma</b>, la isla donde me he formado y que considero mi casa.</p>
-      <p>Empecé por los <b>sistemas y las redes</b> y acabé enganchado al <b>desarrollo web</b>. Mi lenguaje de cabecera es <b>Java</b>, y trabajo a gusto con Laravel, JavaScript y MySQL. En mi <b>Erasmus en Francia</b> di el salto al móvil: construí con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play.</p>
+      <p>Empecé por los <b>sistemas y las redes</b> y acabé enganchado al <b>desarrollo web</b>. Mi lenguaje de cabecera es <b>Java</b>, y trabajo a gusto con Laravel, JavaScript y MySQL.</p>
+      <p>He hecho dos Erasmus: en <b>Irlanda</b> y en <b>Francia</b>. En Francia di el salto al móvil: construí con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play. Ahora estoy cursando una <b>especialización en Ciberseguridad</b>, para sumar la seguridad a todo lo que construyo.</p>
       <p>Mi regla es simple: si no sé hacer algo, lo investigo hasta que funciona.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCIA Y FORMACIÓN ================= -->
+<section class="bloque aparece" id="experiencia">
+  <p class="etiqueta">02 · experiencia</p>
+  <h2>Dónde he trabajado y qué he estudiado</h2>
+  <div class="columnas-tiempo">
+    <div>
+      <h3 class="titulo-col">// experiencia</h3>
+      <div class="linea-tiempo" id="lista-experiencia"></div>
+    </div>
+    <div>
+      <h3 class="titulo-col">// formación</h3>
+      <div class="linea-tiempo" id="lista-formacion"></div>
     </div>
   </div>
 </section>
 
 <!-- ================= CONSTELACIÓN ================= -->
 <section class="bloque aparece" id="habilidades">
-  <p class="etiqueta">02 · habilidades</p>
+  <p class="etiqueta">03 · habilidades</p>
   <h2>Mi constelación</h2>
-  <p style="color:var(--texto-2);margin:-0.8rem 0 1.5rem">Cuanto más brilla la estrella, más la uso. Pasa el ratón por encima.</p>
+  <p style="color:var(--texto-2);margin:-0.8rem 0 1.5rem">Cuanto más grande y brillante es la estrella, más la domino. Pasa el ratón por encima para ver qué hago con cada una.</p>
   <div class="constelacion-caja">
     <canvas id="constelacion"></canvas>
     <div class="tooltip" id="tooltip"></div>
@@ -249,13 +317,36 @@
 
 <!-- ================= PROYECTOS ================= -->
 <section class="bloque aparece" id="proyectos">
-  <p class="etiqueta">03 · proyectos</p>
+  <p class="etiqueta">04 · proyectos</p>
   <h2>Cosas que he construido</h2>
   <div class="proyectos">
     <div class="movil" aria-label="Vista previa del proyecto">
       <div class="pantalla" id="pantalla"></div>
     </div>
     <div class="lista-proyectos" id="lista-proyectos"></div>
+  </div>
+  <a class="github-card" href="https://github.com/AliHurtado01" target="_blank" rel="noopener">
+    <div class="gh-izq">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <div>
+        <strong>Más código en GitHub</strong>
+        <div class="gh-stats" id="gh-stats">github.com/AliHurtado01</div>
+      </div>
+    </div>
+    <span class="gh-ir">Ver perfil →</span>
+  </a>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="bloque aparece" id="contacto">
+  <p class="etiqueta">05 · contacto</p>
+  <h2>¿Hablamos?</h2>
+  <p class="sub">Estoy abierto a nuevas oportunidades. Escríbeme y te respondo lo antes posible.</p>
+  <div class="contacto-botones">
+    <a class="btn primario" href="mailto:alihurtado16@gmail.com">Enviar email</a>
+    <a class="btn secundario" href="https://linkedin.com/in/ali-hurtado-a5a32a1b7" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn secundario" href="https://github.com/AliHurtado01" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn secundario" href="../docs/CV Ali Hurtado.pdf" download>Descargar CV</a>
   </div>
 </section>
 
@@ -364,38 +455,46 @@ document.querySelectorAll('.aparece').forEach(el => observador.observe(el));
    "nivel" (0-1) controla tamaño y brillo: Java es la más grande.
    ========================================================= */
 const grupos = {
-  backend:  { nombre: 'Backend & BBDD', color: '#ff8c42', centro: [0.25, 0.32] },
-  frontend: { nombre: 'Frontend',       color: '#7dd3fc', centro: [0.72, 0.30] },
-  movil:    { nombre: 'Móvil',          color: '#a7f3a0', centro: [0.70, 0.74] },
-  sistemas: { nombre: 'Sistemas',       color: '#d8b4fe', centro: [0.26, 0.75] },
+  backend:  { nombre: 'Backend & BBDD',          color: '#ff8c42', centro: [0.18, 0.30] },
+  frontend: { nombre: 'Frontend',                color: '#7dd3fc', centro: [0.82, 0.27] },
+  movil:    { nombre: 'Móvil',                   color: '#a7f3a0', centro: [0.80, 0.76] },
+  sistemas: { nombre: 'Sistemas & Seguridad',    color: '#d8b4fe', centro: [0.20, 0.77] },
+  ia:       { nombre: 'IA & Automatización',     color: '#fde68a', centro: [0.50, 0.50] },
 };
+// El primer elemento de cada grupo se coloca en el centro: debe ser el principal
 const habilidades = [
-  { id: 'Java',       grupo: 'backend',  nivel: 1.0,  nota: 'Mi lenguaje principal. POO durante todo el ciclo DAW.' },
-  { id: 'PHP',        grupo: 'backend',  nivel: 0.75, nota: 'BibliotecaOnline, Mercadillos La Palma.' },
-  { id: 'Laravel',    grupo: 'backend',  nivel: 0.8,  nota: 'Mercadillos La Palma (proyecto final de clase).' },
-  { id: 'MySQL',      grupo: 'backend',  nivel: 0.75, nota: 'Diseño de BBDD relacionales.' },
-  { id: 'API REST',   grupo: 'backend',  nivel: 0.6,  nota: 'Consumo y creación de APIs.' },
-  { id: 'JavaScript', grupo: 'frontend', nivel: 0.8,  nota: 'CriptoConverter, este portfolio.' },
-  { id: 'HTML/CSS',   grupo: 'frontend', nivel: 0.85, nota: 'Base de todo: Proyecto LDN, portfolio...' },
-  { id: 'Tailwind',   grupo: 'frontend', nivel: 0.65, nota: 'Portfolio personal.' },
-  { id: 'Vue',        grupo: 'frontend', nivel: 0.45, nota: 'Visto en el ciclo DAW.' },
-  { id: 'React',      grupo: 'frontend', nivel: 0.45, nota: 'Visto en el ciclo DAW.' },
-  { id: 'Flutter',    grupo: 'movil',    nivel: 0.65, nota: 'Dealheure — Erasmus en Francia.' },
-  { id: 'Dart',       grupo: 'movil',    nivel: 0.6,  nota: 'Aprendido durante el Erasmus.' },
-  { id: 'Riverpod',   grupo: 'movil',    nivel: 0.5,  nota: 'Gestión de estado en Dealheure.' },
-  { id: 'Firebase',   grupo: 'movil',    nivel: 0.55, nota: 'Backend de Dealheure.' },
-  { id: 'Linux',      grupo: 'sistemas', nivel: 0.7,  nota: 'SMR: administración de sistemas.' },
-  { id: 'Redes',      grupo: 'sistemas', nivel: 0.7,  nota: 'SMR: LAN/WAN, servicios de red.' },
-  { id: 'Git',        grupo: 'sistemas', nivel: 0.7,  nota: 'En todos mis proyectos.' },
-  { id: 'N8N',        grupo: 'sistemas', nivel: 0.55, nota: 'Automatizaciones y chatbots en Fiordland Travels.' },
+  { id: 'Java',          grupo: 'backend',  nivel: 1.0,  nota: 'Mi lenguaje principal: programación orientada a objetos, estructuras de datos y lógica de negocio.' },
+  { id: 'PHP',           grupo: 'backend',  nivel: 0.75, nota: 'Lógica de servidor, sesiones y acceso a bases de datos.' },
+  { id: 'Laravel',       grupo: 'backend',  nivel: 0.8,  nota: 'Aplicaciones MVC completas: rutas, Eloquent, migraciones y vistas Blade.' },
+  { id: 'MySQL',         grupo: 'backend',  nivel: 0.75, nota: 'Diseño de bases de datos relacionales y consultas SQL.' },
+  { id: 'API REST',      grupo: 'backend',  nivel: 0.65, nota: 'Diseño y consumo de APIs REST desde web y móvil.' },
+  { id: 'JavaScript',    grupo: 'frontend', nivel: 0.8,  nota: 'Interactividad, manipulación del DOM y consumo de APIs con fetch.' },
+  { id: 'HTML/CSS',      grupo: 'frontend', nivel: 0.85, nota: 'Maquetación semántica y responsive con Flexbox y Grid.' },
+  { id: 'Tailwind',      grupo: 'frontend', nivel: 0.65, nota: 'Interfaces rápidas y consistentes con clases de utilidad.' },
+  { id: 'Vue',           grupo: 'frontend', nivel: 0.5,  nota: 'Componentes y estado reactivo (Tienda de Superhéroes).' },
+  { id: 'React',         grupo: 'frontend', nivel: 0.45, nota: 'Componentes, props y hooks en aplicaciones SPA.' },
+  { id: 'Flutter',       grupo: 'movil',    nivel: 0.65, nota: 'Apps multiplataforma iOS y Android publicadas en las tiendas.' },
+  { id: 'Dart',          grupo: 'movil',    nivel: 0.6,  nota: 'Tipado fuerte, null safety y programación asíncrona.' },
+  { id: 'Riverpod',      grupo: 'movil',    nivel: 0.5,  nota: 'Gestión de estado escalable y testeable en Flutter.' },
+  { id: 'Firebase',      grupo: 'movil',    nivel: 0.55, nota: 'Autenticación y base de datos en la nube para apps móviles.' },
+  { id: 'Linux',         grupo: 'sistemas', nivel: 0.7,  nota: 'Administración de sistemas, terminal y servidores.' },
+  { id: 'Redes',         grupo: 'sistemas', nivel: 0.7,  nota: 'Configuración de redes LAN/WAN y servicios de red.' },
+  { id: 'Git',           grupo: 'sistemas', nivel: 0.7,  nota: 'Control de versiones, ramas y trabajo en equipo con GitHub.' },
+  { id: 'Ciberseguridad',grupo: 'sistemas', nivel: 0.5,  nota: 'Especialización en curso: hardening, análisis de vulnerabilidades y respuesta ante incidentes.' },
+  { id: 'Asistentes IA', grupo: 'ia',       nivel: 0.7,  nota: 'Programación asistida con IA (Copilot, Claude, ChatGPT) revisando siempre lo que se genera.' },
+  { id: 'N8N',           grupo: 'ia',       nivel: 0.6,  nota: 'Automatización de flujos e integración entre servicios.' },
+  { id: 'Chatbots',      grupo: 'ia',       nivel: 0.6,  nota: 'Chatbots de atención al cliente en producción.' },
+  { id: 'Agentes IA',    grupo: 'ia',       nivel: 0.5,  nota: 'Flujos con modelos de lenguaje que consultan datos y ejecutan acciones.' },
+  { id: 'Prompting',     grupo: 'ia',       nivel: 0.6,  nota: 'Diseño de prompts e instrucciones para obtener resultados fiables de un LLM.' },
 ];
 // Enlaces entre estrellas: dentro del grupo y algunos "puentes" entre grupos
 const enlaces = [
   ['Java','PHP'],['PHP','Laravel'],['Laravel','MySQL'],['MySQL','API REST'],['API REST','Java'],
   ['JavaScript','HTML/CSS'],['HTML/CSS','Tailwind'],['JavaScript','Vue'],['JavaScript','React'],
   ['Flutter','Dart'],['Flutter','Riverpod'],['Flutter','Firebase'],
-  ['Linux','Redes'],['Linux','Git'],['Git','N8N'],
-  ['Java','Dart'],['API REST','JavaScript'],['API REST','Flutter'],['N8N','API REST'],
+  ['Linux','Redes'],['Linux','Git'],['Redes','Ciberseguridad'],['Linux','Ciberseguridad'],
+  ['Asistentes IA','Prompting'],['Prompting','Agentes IA'],['Agentes IA','N8N'],['N8N','Chatbots'],['Chatbots','Agentes IA'],
+  ['API REST','JavaScript'],['N8N','API REST'],['Firebase','Agentes IA'],
 ];
 
 (function constelacion() {
@@ -414,7 +513,7 @@ const enlaces = [
     ancho = canvas.clientWidth; alto = canvas.clientHeight;
     canvas.width = ancho * dpr; canvas.height = alto * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const radio = Math.min(ancho, alto) * 0.17;
+    const radio = Math.min(ancho, alto) * 0.16;
     for (const [clave, g] of Object.entries(grupos)) {
       const miembros = habilidades.filter(h => h.grupo === clave);
       miembros.forEach((h, i) => {
@@ -474,8 +573,11 @@ const enlaces = [
     // Tooltip
     if (hover) {
       tooltip.innerHTML = `<strong>${hover.id}</strong><span>${hover.nota}</span>`;
-      tooltip.style.left = Math.min(hover.x + 18, ancho - 250) + 'px';
-      tooltip.style.top = (hover.y - 20) + 'px';
+      // Lo colocamos ENCIMA de la estrella y lo "encerramos" dentro de la caja con min/max
+      const w = tooltip.offsetWidth, hT = tooltip.offsetHeight;
+      tooltip.style.left = Math.max(8, Math.min(hover.x - w / 2, ancho - w - 8)) + 'px';
+      const arriba = hover.y - hT - 22;
+      tooltip.style.top = (arriba > 8 ? arriba : hover.y + 40) + 'px';
       tooltip.style.opacity = 1;
     } else tooltip.style.opacity = 0;
 
@@ -493,23 +595,26 @@ const enlaces = [
    (Las pantallas son marcadores: aquí irán capturas/vídeos reales)
    ========================================================= */
 const proyectos = [
-  { nombre: 'Dealheure', tech: 'Flutter · Dart · Riverpod · Firebase', desc: 'App iOS/Android con geolocalización y Google Maps. Erasmus en Francia.',
+  { nombre: 'Dealheure', url: null, nota: 'Código privado (empresa)', tech: 'Flutter · Dart · Riverpod · Firebase', desc: 'App iOS/Android con geolocalización y Google Maps. Erasmus en Francia.',
     pantalla: `<div class="app-cabecera">📍 Ofertas cerca</div>
       <div class="app-mapa"><span class="pin" style="top:40%;left:30%"></span><span class="pin" style="top:60%;left:62%"></span><span class="pin" style="top:25%;left:70%"></span></div>
       <div class="app-tarjeta"><b>Café du Port</b>-20 % · a 300 m</div>
       <div class="app-tarjeta"><b>Boulangerie Martin</b>2x1 · a 650 m</div>` },
-  { nombre: 'Mercadillos La Palma', tech: 'Laravel · PHP · MySQL · Blade', desc: 'Plataforma para consultar mercadillos de la isla, horarios y productos.',
+  { nombre: 'Mercadillos La Palma', url: null, nota: 'Repositorio privado', tech: 'Laravel · PHP · MySQL · Blade', desc: 'Plataforma para consultar mercadillos de la isla, horarios y productos.',
     pantalla: `<div class="app-cabecera">🧺 Mercadillos</div>
       <div class="app-tarjeta"><b>Mercadillo del Agricultor</b>Sábado · 08:00–14:00</div>
       <div class="app-tarjeta"><b>Mercadillo de Puntagorda</b>Domingo · 10:00–15:00</div>
       <div class="app-tarjeta"><b>Mercadillo de Los Llanos</b>Sábado · 09:00–13:00</div>` },
-  { nombre: 'CriptoConverter', tech: 'JavaScript · API', desc: 'Calculadora de conversión con precios de criptomonedas en tiempo real.',
+  { nombre: 'CriptoConverter', url: 'https://github.com/AliHurtado01/CriptoConverter', tech: 'JavaScript · API', desc: 'Calculadora de conversión con precios de criptomonedas en tiempo real.',
     pantalla: `<div class="app-cabecera">₿ Conversor</div>
       <div class="app-tarjeta"><b>1 BTC</b>≈ datos en vivo desde la API</div>
       <div class="app-tarjeta"><b>1 ETH</b>≈ datos en vivo desde la API</div>` },
-  { nombre: 'BibliotecaOnline', tech: 'PHP · AJAX', desc: 'Biblioteca de videojuegos: añadir, votar y consultar con AJAX.',
+  { nombre: 'BibliotecaOnline', url: 'https://github.com/AliHurtado01/BibliotecaOnline', tech: 'PHP · AJAX', desc: 'Biblioteca de videojuegos: añadir, votar y consultar con AJAX.',
     pantalla: `<div class="app-cabecera">🎮 Biblioteca</div>
       <div class="app-tarjeta"><b>Juego 1</b>★★★★☆</div><div class="app-tarjeta"><b>Juego 2</b>★★★☆☆</div>` },
+  { nombre: 'Tienda de Superhéroes', url: 'https://github.com/AliHurtado01/tienda-superheroes', tech: 'Vue · JavaScript · HTML · CSS', desc: 'Tienda online de superhéroes con componentes Vue.',
+    pantalla: `<div class="app-cabecera">🦸 Tienda</div>
+      <div class="app-tarjeta"><b>Capa clásica</b>29,99 €</div><div class="app-tarjeta"><b>Escudo</b>49,99 €</div>` },
 ];
 (function proyectosMovil() {
   const pantalla = document.getElementById('pantalla');
@@ -517,7 +622,9 @@ const proyectos = [
   pantalla.innerHTML = proyectos.map((p, i) =>
     `<div class="slide ${i === 0 ? 'activa' : ''}">${p.pantalla}<p class="placeholder-nota">[ aquí irá una captura real ]</p></div>`).join('');
   lista.innerHTML = proyectos.map((p, i) =>
-    `<div class="proyecto ${i === 0 ? 'activo' : ''}" data-i="${i}"><h3>${p.nombre}</h3><p class="tech">${p.tech}</p><p>${p.desc}</p></div>`).join('');
+    `<div class="proyecto ${i === 0 ? 'activo' : ''}" data-i="${i}"><h3>${p.nombre}</h3><p class="tech">${p.tech}</p><p>${p.desc}</p>${
+      p.url ? `<a class="repo" href="${p.url}" target="_blank" rel="noopener">Ver código →</a>`
+            : `<span class="repo privado">🔒 ${p.nota}</span>`}</div>`).join('');
 
   const slides = pantalla.querySelectorAll('.slide');
   lista.querySelectorAll('.proyecto').forEach(tarjeta => {
@@ -530,6 +637,61 @@ const proyectos = [
     tarjeta.addEventListener('mouseenter', mostrar);
     tarjeta.addEventListener('click', mostrar);
   });
+})();
+
+/* =========================================================
+   5b. EXPERIENCIA Y FORMACIÓN
+   Mismos datos → misma función de pintado para las dos columnas.
+   ========================================================= */
+const experiencia = [
+  { periodo: 'Feb 2026 – Jun 2026', titulo: 'Becario de Desarrollo Móvil', lugar: 'Bucares S.A. · Francia (Erasmus)',
+    desc: 'App Dealheure desde cero con Flutter, Dart y Riverpod: geolocalización, Google Maps y Firebase. Publicada en App Store y Google Play.' },
+  { periodo: '<span class="pendiente">fechas pendientes</span>', titulo: 'Erasmus en Irlanda', lugar: '<span class="pendiente">empresa / ciudad pendientes</span>',
+    desc: '<span class="pendiente">qué hiciste allí (tareas, tecnologías, idioma)</span>' },
+  { periodo: 'Mar 2024 – Jun 2024', titulo: 'Becario de Desarrollo Web', lugar: 'Fiordland Travels · España',
+    desc: 'Automatizaciones con N8N y chatbots conversacionales que redujeron los tiempos de respuesta al cliente.' },
+];
+const formacion = [
+  { periodo: '2026 – actualidad', titulo: 'Curso de Especialización en Ciberseguridad en Entornos de las TI', lugar: 'IES José María Pérez Pulido', enCurso: true,
+    desc: 'Máster de FP: seguridad de sistemas y redes, hacking ético, análisis forense y respuesta ante incidentes.' },
+  { periodo: '2023 – 2026', titulo: 'Técnico Superior en Desarrollo de Aplicaciones Web', lugar: 'IES José María Pérez Pulido',
+    desc: 'Java, bases de datos, desarrollo frontend y backend con Laravel, despliegue de aplicaciones.' },
+  { periodo: '2020 – 2022', titulo: 'Técnico en Sistemas Microinformáticos y Redes', lugar: 'IES Villa de Mazo',
+    desc: 'Sistemas operativos Windows y Linux, redes locales, hardware y seguridad informática.' },
+];
+function pintarHitos(idContenedor, hitos) {
+  document.getElementById(idContenedor).innerHTML = hitos.map(h => `
+    <div class="hito ${h.enCurso ? 'en-curso' : ''}">
+      <p class="periodo">${h.periodo}${h.enCurso ? '<span class="chip curso">en curso</span>' : ''}</p>
+      <h4>${h.titulo}</h4>
+      <p class="lugar">${h.lugar}</p>
+      <p>${h.desc}</p>
+    </div>`).join('');
+}
+pintarHitos('lista-experiencia', experiencia);
+pintarHitos('lista-formacion', formacion);
+
+/* =========================================================
+   5c. DATOS EN VIVO DE GITHUB
+   async/await + fetch: el equivalente en JS a tus llamadas con Dio.
+   Si la API falla (sin red, límite de peticiones...), dejamos el texto por defecto.
+   ========================================================= */
+(async function githubEnVivo() {
+  try {
+    const resp = await fetch('https://api.github.com/users/AliHurtado01/repos?per_page=100');
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const repos = await resp.json();
+    // Contamos cuántos repos hay de cada lenguaje → { JavaScript: 4, PHP: 2, ... }
+    const conteo = repos.reduce((acc, r) => {
+      if (r.language) acc[r.language] = (acc[r.language] || 0) + 1;
+      return acc;
+    }, {});
+    const top = Object.entries(conteo).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l]) => l);
+    document.getElementById('gh-stats').textContent =
+      `${repos.length} repos públicos · más usados: ${top.join(', ')}`;
+  } catch (e) {
+    console.warn('GitHub API no disponible:', e.message);
+  }
 })();
 
 /* =========================================================
@@ -547,13 +709,17 @@ const proyectos = [
     help: () => `Comandos disponibles:
   <span class="acento">whoami</span>      quién soy
   <span class="acento">skills</span>      mis habilidades
+  <span class="acento">experiencia</span> dónde he trabajado
+  <span class="acento">formacion</span>   qué he estudiado
   <span class="acento">proyectos</span>   lo que he construido
   <span class="acento">contacto</span>    cómo encontrarme
   <span class="acento">clear</span>       limpiar pantalla
   <span class="acento">exit</span>        cerrar terminal`,
-    whoami: () => 'Ali Hurtado · Desarrollador Full Stack · Java ☕ · La Palma 🌋',
+    whoami: () => 'Ali Hurtado · Desarrollador Full Stack · Java ☕ · Ciberseguridad en curso 🔐',
     skills: () => Object.entries(grupos).map(([k, g]) =>
       `${g.nombre.padEnd(16)} ${habilidades.filter(h => h.grupo === k).map(h => h.id).join(', ')}`).join('\n'),
+    experiencia: () => experiencia.map(e => `• ${e.titulo} — ${e.lugar.replace(/<[^>]+>/g, '')}`).join('\n'),
+    formacion: () => formacion.map(f => `• ${f.titulo}${f.enCurso ? ' (en curso)' : ''}`).join('\n'),
     proyectos: () => proyectos.map(p => `• ${p.nombre.padEnd(22)} ${p.tech}`).join('\n'),
     contacto: () => 'GitHub   → github.com/AliHurtado01\nLinkedIn → linkedin.com/in/ali-hurtado-a5a32a1b7',
     ls: () => 'sobre-mi.txt  AliHurtado.java  proyectos/  cv.pdf',
