@@ -18,7 +18,6 @@ const foto = (alt) => `
            alt="${alt}" width="600" height="600" loading="lazy" decoding="async" />
     </picture>
     <span class="marco" aria-hidden="true"></span>
-    <span class="destello" aria-hidden="true"></span>
   </figure>`;
 
 export function pintarSobreMi(textos) {
