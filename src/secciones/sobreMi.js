@@ -1,8 +1,4 @@
 import { resaltarJava } from '../utils/html.js';
-import { t } from '../i18n.js';
-
-// Estado de la sección: se conserva aunque se cambie de idioma
-let modo = 'codigo';
 
 const ICONO_CODIGO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
 const ICONO_PERSONA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
@@ -20,10 +16,11 @@ const foto = (alt) => `
     <span class="marco" aria-hidden="true"></span>
   </figure>`;
 
-export function pintarSobreMi(textos) {
+// modo: 'codigo' (clase Java) o 'humano' (texto normal)
+export function htmlSobreMi(textos, modo = 'codigo') {
   const s = textos.sobreMi;
   const esHumano = modo === 'humano';
-  document.getElementById('sobre-mi').innerHTML = `
+  return `
     <p class="etiqueta">${s.etiqueta}</p>
     <h2 class="titulo-seccion">${s.titulo}</h2>
     <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-10 lg:grid-cols-[260px_minmax(0,1fr)]">
@@ -44,10 +41,4 @@ export function pintarSobreMi(textos) {
         </div>
       </div>
     </div>`;
-}
-
-export function cambiarModo(nuevo) {
-  if (nuevo === modo) return;
-  modo = nuevo;
-  pintarSobreMi(t());
 }

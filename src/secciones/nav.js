@@ -1,6 +1,6 @@
-import { IDIOMAS, idioma } from '../i18n.js';
+import { IDIOMAS, rutaIdioma } from '../data/idiomas.js';
 
-export function pintarNav(t) {
+export function htmlNav(t, idioma) {
   const enlaces = [
     ['sobre-mi', t.nav.sobreMi],
     ['experiencia', t.nav.experiencia],
@@ -9,9 +9,10 @@ export function pintarNav(t) {
     ['contacto', t.nav.contacto],
   ];
 
-  // Los botones no llevan addEventListener aquí: main.js usa DELEGACIÓN de eventos
-  // (un único listener en el documento), así sobreviven a cada repintado.
-  document.getElementById('nav').innerHTML = `
+  // Los idiomas son ENLACES reales (<a href="/en/">) y no botones: así los buscadores
+  // descubren las demás versiones. main.js intercepta el clic (delegación de eventos)
+  // y cambia el idioma sin recargar; sin JavaScript, el enlace funciona igual.
+  return `
     <a href="#hero" class="logo">ali<span>.</span>hurtado</a>
     <ul class="hidden gap-6 text-sm lg:flex">
       ${enlaces.map(([id, texto]) => `<li><a class="nav-enlace" href="#${id}">${texto}</a></li>`).join('')}
@@ -20,10 +21,10 @@ export function pintarNav(t) {
       <div class="selector-idioma" role="group" aria-label="${t.nav.idioma}">
         ${Object.keys(IDIOMAS)
           .map((codigo) => `
-            <button type="button" data-idioma="${codigo}" lang="${codigo}"
-                    aria-pressed="${codigo === idioma()}" title="${IDIOMAS[codigo].nombreIdioma}">
+            <a href="${rutaIdioma(codigo)}" data-idioma="${codigo}" hreflang="${codigo}" lang="${codigo}"
+               ${codigo === idioma ? 'aria-current="true"' : ''} title="${IDIOMAS[codigo].nombreIdioma}">
               ${codigo.toUpperCase()}
-            </button>`)
+            </a>`)
           .join('')}
       </div>
       <button type="button" class="btn-terminal" id="abrir-terminal" title="${t.nav.terminalTitulo}" aria-label="${t.nav.terminalTitulo}">&gt;_</button>

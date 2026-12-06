@@ -42,10 +42,10 @@
   .logo span { color: var(--color-naranja); }
   .nav-enlace { @apply text-texto-2 no-underline transition-colors hover:text-naranja-suave; }
   .selector-idioma { @apply flex rounded-lg border border-linea p-0.5; }
-  .selector-idioma button {
+  .selector-idioma a {
     @apply cursor-pointer rounded-md px-2 py-1 font-mono text-xs text-texto-2 transition-colors hover:text-texto;
   }
-  .selector-idioma button[aria-pressed="true"] { @apply bg-naranja text-white; }
+  .selector-idioma a[aria-current] { @apply bg-naranja text-white; }
   .btn-terminal {
     @apply cursor-pointer rounded-lg border border-linea px-2.5 py-1 font-mono text-sm text-texto-2 transition-colors;
   }

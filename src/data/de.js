@@ -16,7 +16,7 @@ export default {
   },
   hero: {
     pre: '// FULL-STACK-ENTWICKLER',
-    lema: 'Ich entwickle für Web und Mobile.<br>Java im Herzen, Flutter dank Erasmus.',
+    lema: 'Ich entwickle Web- und Mobile-Anwendungen von A bis Z.<br>Solides Backend, durchdachte Oberflächen und Security by Design.',
     verProyectos: 'Projekte ansehen',
     descargarCv: 'Lebenslauf herunterladen',
     pista: '↓ scrollen · Maus bewegen',
