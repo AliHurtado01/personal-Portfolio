@@ -118,32 +118,29 @@
   .leyenda { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-size: .85rem; color: var(--texto-2); }
   .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; }
 
-  /* ============ PROYECTOS + MÓVIL ============ */
-  .proyectos { display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: center; }
-  @media (max-width: 860px) { .proyectos { grid-template-columns: 1fr; justify-items: center; } }
-  .movil {
-    width: 280px; height: 570px; border-radius: 44px; padding: 12px;
-    background: #1b1f2e; border: 2px solid #2b3148;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .04) inset;
-    position: relative;
+  /* ============ PROYECTOS ============ */
+  .rejilla-proyectos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  @media (max-width: 960px) { .rejilla-proyectos { grid-template-columns: 1fr; } }
+  .proyecto {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--cielo-1); border: 1px solid var(--linea); border-radius: 18px; padding: 1.6rem;
+    transition: border-color .3s, transform .3s;
   }
-  .movil::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; background: #000; border-radius: 20px; z-index: 2; }
-  .pantalla { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; position: relative; background: #0f1426; }
-  .pantalla .slide { position: absolute; inset: 0; padding: 56px 18px 18px; transition: opacity .6s, transform .6s; opacity: 0; transform: translateX(30px); }
-  .pantalla .slide.activa { opacity: 1; transform: none; }
-  .app-cabecera { font-weight: 700; font-size: 1.1rem; margin-bottom: .8rem; }
-  .app-mapa { height: 230px; border-radius: 16px; position: relative; overflow: hidden;
-    background: repeating-linear-gradient(35deg, #1c2440 0 18px, #19203a 18px 36px); }
-  .pin { position: absolute; width: 16px; height: 16px; background: var(--naranja); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 0 0 4px rgba(250, 90, 0, .25); }
-  .app-tarjeta { background: #1a2140; border-radius: 12px; padding: .7rem; margin-top: .6rem; font-size: .8rem; color: var(--texto-2); }
-  .app-tarjeta b { color: var(--texto); display: block; }
-  .placeholder-nota { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: .65rem; color: #5c6385; }
-  .lista-proyectos { display: grid; gap: 1rem; }
-  .proyecto { background: var(--cielo-1); border: 1px solid var(--linea); border-radius: 14px; padding: 1.2rem 1.4rem; cursor: pointer; transition: border-color .25s, background .25s; }
-  .proyecto:hover, .proyecto.activo { border-color: var(--naranja); background: #10162d; }
-  .proyecto h3 { font-size: 1.1rem; }
-  .proyecto .tech { font-family: var(--mono); font-size: .75rem; color: var(--naranja-suave); }
-  .proyecto p { color: var(--texto-2); font-size: .9rem; margin-top: .3rem; }
+  /* Brillo que sigue al ratón: el JS actualiza --x / --y y el CSS pinta el degradado ahí */
+  .proyecto::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), rgba(250, 90, 0, .14), transparent 60%);
+  }
+  .proyecto:hover { border-color: rgba(250, 90, 0, .6); transform: translateY(-4px); }
+  .proyecto:hover::before { opacity: 1; }
+  .proyecto .tipo { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--texto-2); }
+  .proyecto h3 { font-size: 1.35rem; margin: .5rem 0 .3rem; }
+  .proyecto .desc { color: var(--texto-2); font-size: .95rem; flex: 1; }
+  .proyecto .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0; }
+  .proyecto .tags span { font-family: var(--mono); font-size: .72rem; color: var(--naranja-suave); background: rgba(250, 90, 0, .08); border: 1px solid rgba(250, 90, 0, .25); border-radius: 6px; padding: .15rem .5rem; }
+  .proyecto .repo { font-size: .85rem; font-family: var(--mono); color: var(--texto); text-decoration: none; }
+  .proyecto .repo:hover { color: var(--naranja-suave); }
+  .proyecto .repo.privado { color: var(--texto-2); opacity: .7; }
 
   /* ============ TERMINAL (easter egg) ============ */
   #terminal {
@@ -184,12 +181,8 @@
   .hito p { color: var(--texto-2); font-size: .9rem; margin-top: .35rem; }
   .chip { display: inline-block; font-family: var(--mono); font-size: .7rem; padding: .1rem .5rem; border-radius: 999px; margin-left: .4rem; vertical-align: middle; }
   .chip.curso { background: rgba(250, 90, 0, .15); color: var(--naranja-suave); border: 1px solid rgba(250, 90, 0, .4); }
-  .pendiente { border: 1px dashed #5c6385; border-radius: 8px; padding: .2rem .5rem; color: #8a90ad; font-style: italic; }
 
   /* ============ GITHUB ============ */
-  .proyecto .repo { display: inline-block; margin-top: .6rem; font-size: .8rem; font-family: var(--mono); color: var(--texto); text-decoration: none; opacity: .8; }
-  .proyecto .repo:hover { color: var(--naranja-suave); opacity: 1; }
-  .proyecto .repo.privado { color: var(--texto-2); opacity: .6; }
   .github-card {
     display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     margin-top: 2.5rem; padding: 1.4rem 1.6rem; border-radius: 16px; text-decoration: none;
@@ -281,7 +274,7 @@
     <div class="humano">
       <p>Soy desarrollador full stack y vivo en <b>La Palma</b>, la isla donde me he formado y que considero mi casa.</p>
       <p>Empecé por los <b>sistemas y las redes</b> y acabé enganchado al <b>desarrollo web</b>. Mi lenguaje de cabecera es <b>Java</b>, y trabajo a gusto con Laravel, JavaScript y MySQL.</p>
-      <p>He hecho dos Erasmus: en <b>Irlanda</b> y en <b>Francia</b>. En Francia di el salto al móvil: construí con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play. Ahora estoy cursando una <b>especialización en Ciberseguridad</b>, para sumar la seguridad a todo lo que construyo.</p>
+      <p>He vivido dos Erasmus: el primero en <b>Irlanda</b>, durante el ciclo de sistemas, y el segundo en <b>Francia</b>, donde di el salto al móvil: construí con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play. Ahora estoy cursando una <b>especialización en Ciberseguridad</b>, para sumar la seguridad a todo lo que construyo.</p>
       <p>Mi regla es simple: si no sé hacer algo, lo investigo hasta que funciona.</p>
     </div>
   </div>
@@ -319,12 +312,7 @@
 <section class="bloque aparece" id="proyectos">
   <p class="etiqueta">04 · proyectos</p>
   <h2>Cosas que he construido</h2>
-  <div class="proyectos">
-    <div class="movil" aria-label="Vista previa del proyecto">
-      <div class="pantalla" id="pantalla"></div>
-    </div>
-    <div class="lista-proyectos" id="lista-proyectos"></div>
-  </div>
+  <div class="rejilla-proyectos" id="lista-proyectos"></div>
   <a class="github-card" href="https://github.com/AliHurtado01" target="_blank" rel="noopener">
     <div class="gh-izq">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -471,7 +459,7 @@ const habilidades = [
   { id: 'JavaScript',    grupo: 'frontend', nivel: 0.8,  nota: 'Interactividad, manipulación del DOM y consumo de APIs con fetch.' },
   { id: 'HTML/CSS',      grupo: 'frontend', nivel: 0.85, nota: 'Maquetación semántica y responsive con Flexbox y Grid.' },
   { id: 'Tailwind',      grupo: 'frontend', nivel: 0.65, nota: 'Interfaces rápidas y consistentes con clases de utilidad.' },
-  { id: 'Vue',           grupo: 'frontend', nivel: 0.5,  nota: 'Componentes y estado reactivo (Tienda de Superhéroes).' },
+  { id: 'Vue',           grupo: 'frontend', nivel: 0.5,  nota: 'Componentes y estado reactivo en aplicaciones SPA.' },
   { id: 'React',         grupo: 'frontend', nivel: 0.45, nota: 'Componentes, props y hooks en aplicaciones SPA.' },
   { id: 'Flutter',       grupo: 'movil',    nivel: 0.65, nota: 'Apps multiplataforma iOS y Android publicadas en las tiendas.' },
   { id: 'Dart',          grupo: 'movil',    nivel: 0.6,  nota: 'Tipado fuerte, null safety y programación asíncrona.' },
@@ -590,52 +578,39 @@ const enlaces = [
 })();
 
 /* =========================================================
-   5. PROYECTOS EN EL MÓVIL
-   Al pasar por un proyecto, cambia la "pantalla" del móvil.
-   (Las pantallas son marcadores: aquí irán capturas/vídeos reales)
+   5. PROYECTOS
+   Datos → tarjetas. Añadir un proyecto = añadir un objeto al array.
    ========================================================= */
 const proyectos = [
-  { nombre: 'Dealheure', url: null, nota: 'Código privado (empresa)', tech: 'Flutter · Dart · Riverpod · Firebase', desc: 'App iOS/Android con geolocalización y Google Maps. Erasmus en Francia.',
-    pantalla: `<div class="app-cabecera">📍 Ofertas cerca</div>
-      <div class="app-mapa"><span class="pin" style="top:40%;left:30%"></span><span class="pin" style="top:60%;left:62%"></span><span class="pin" style="top:25%;left:70%"></span></div>
-      <div class="app-tarjeta"><b>Café du Port</b>-20 % · a 300 m</div>
-      <div class="app-tarjeta"><b>Boulangerie Martin</b>2x1 · a 650 m</div>` },
-  { nombre: 'Mercadillos La Palma', url: null, nota: 'Repositorio privado', tech: 'Laravel · PHP · MySQL · Blade', desc: 'Plataforma para consultar mercadillos de la isla, horarios y productos.',
-    pantalla: `<div class="app-cabecera">🧺 Mercadillos</div>
-      <div class="app-tarjeta"><b>Mercadillo del Agricultor</b>Sábado · 08:00–14:00</div>
-      <div class="app-tarjeta"><b>Mercadillo de Puntagorda</b>Domingo · 10:00–15:00</div>
-      <div class="app-tarjeta"><b>Mercadillo de Los Llanos</b>Sábado · 09:00–13:00</div>` },
-  { nombre: 'CriptoConverter', url: 'https://github.com/AliHurtado01/CriptoConverter', tech: 'JavaScript · API', desc: 'Calculadora de conversión con precios de criptomonedas en tiempo real.',
-    pantalla: `<div class="app-cabecera">₿ Conversor</div>
-      <div class="app-tarjeta"><b>1 BTC</b>≈ datos en vivo desde la API</div>
-      <div class="app-tarjeta"><b>1 ETH</b>≈ datos en vivo desde la API</div>` },
-  { nombre: 'BibliotecaOnline', url: 'https://github.com/AliHurtado01/BibliotecaOnline', tech: 'PHP · AJAX', desc: 'Biblioteca de videojuegos: añadir, votar y consultar con AJAX.',
-    pantalla: `<div class="app-cabecera">🎮 Biblioteca</div>
-      <div class="app-tarjeta"><b>Juego 1</b>★★★★☆</div><div class="app-tarjeta"><b>Juego 2</b>★★★☆☆</div>` },
-  { nombre: 'Tienda de Superhéroes', url: 'https://github.com/AliHurtado01/tienda-superheroes', tech: 'Vue · JavaScript · HTML · CSS', desc: 'Tienda online de superhéroes con componentes Vue.',
-    pantalla: `<div class="app-cabecera">🦸 Tienda</div>
-      <div class="app-tarjeta"><b>Capa clásica</b>29,99 €</div><div class="app-tarjeta"><b>Escudo</b>49,99 €</div>` },
+  { nombre: 'Dealheure', tipo: 'APP MÓVIL · iOS & ANDROID', url: null, nota: 'Código privado (empresa)',
+    tags: ['Flutter', 'Dart', 'Riverpod', 'Firebase', 'Google Maps'],
+    desc: 'App desarrollada desde cero durante mi Erasmus en Francia: geolocalización, mapa con puntos de interés y backend en Firebase. Publicada en App Store y Google Play.' },
+  { nombre: 'Mercadillos La Palma', tipo: 'WEB · FULL STACK', url: null, nota: 'Repositorio privado',
+    tags: ['Laravel', 'PHP', 'MySQL', 'Blade', 'JavaScript'],
+    desc: 'Plataforma para consultar los mercadillos de la isla, sus ubicaciones, horarios y productos, conectando a vendedores y compradores locales.' },
+  { nombre: 'CriptoConverter', tipo: 'WEB · CONSUMO DE API', url: 'https://github.com/AliHurtado01/CriptoConverter',
+    tags: ['JavaScript', 'API REST', 'HTML', 'CSS'],
+    desc: 'Calculadora de conversión que obtiene los precios de las principales criptomonedas desde una API en tiempo real.' },
 ];
-(function proyectosMovil() {
-  const pantalla = document.getElementById('pantalla');
+(function pintarProyectos() {
   const lista = document.getElementById('lista-proyectos');
-  pantalla.innerHTML = proyectos.map((p, i) =>
-    `<div class="slide ${i === 0 ? 'activa' : ''}">${p.pantalla}<p class="placeholder-nota">[ aquí irá una captura real ]</p></div>`).join('');
-  lista.innerHTML = proyectos.map((p, i) =>
-    `<div class="proyecto ${i === 0 ? 'activo' : ''}" data-i="${i}"><h3>${p.nombre}</h3><p class="tech">${p.tech}</p><p>${p.desc}</p>${
-      p.url ? `<a class="repo" href="${p.url}" target="_blank" rel="noopener">Ver código →</a>`
-            : `<span class="repo privado">🔒 ${p.nota}</span>`}</div>`).join('');
+  lista.innerHTML = proyectos.map(p => `
+    <article class="proyecto">
+      <p class="tipo">${p.tipo}</p>
+      <h3>${p.nombre}</h3>
+      <p class="desc">${p.desc}</p>
+      <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      ${p.url ? `<a class="repo" href="${p.url}" target="_blank" rel="noopener">Ver código →</a>`
+              : `<span class="repo privado">🔒 ${p.nota}</span>`}
+    </article>`).join('');
 
-  const slides = pantalla.querySelectorAll('.slide');
-  lista.querySelectorAll('.proyecto').forEach(tarjeta => {
-    const mostrar = () => {
-      lista.querySelectorAll('.proyecto').forEach(t => t.classList.remove('activo'));
-      slides.forEach(s => s.classList.remove('activa'));
-      tarjeta.classList.add('activo');
-      slides[tarjeta.dataset.i].classList.add('activa');
-    };
-    tarjeta.addEventListener('mouseenter', mostrar);
-    tarjeta.addEventListener('click', mostrar);
+  // Pasamos la posición del ratón al CSS como variables (--x, --y) para el brillo
+  lista.querySelectorAll('.proyecto').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${e.clientX - r.left}px`);
+      card.style.setProperty('--y', `${e.clientY - r.top}px`);
+    });
   });
 })();
 
@@ -646,8 +621,6 @@ const proyectos = [
 const experiencia = [
   { periodo: 'Feb 2026 – Jun 2026', titulo: 'Becario de Desarrollo Móvil', lugar: 'Bucares S.A. · Francia (Erasmus)',
     desc: 'App Dealheure desde cero con Flutter, Dart y Riverpod: geolocalización, Google Maps y Firebase. Publicada en App Store y Google Play.' },
-  { periodo: '<span class="pendiente">fechas pendientes</span>', titulo: 'Erasmus en Irlanda', lugar: '<span class="pendiente">empresa / ciudad pendientes</span>',
-    desc: '<span class="pendiente">qué hiciste allí (tareas, tecnologías, idioma)</span>' },
   { periodo: 'Mar 2024 – Jun 2024', titulo: 'Becario de Desarrollo Web', lugar: 'Fiordland Travels · España',
     desc: 'Automatizaciones con N8N y chatbots conversacionales que redujeron los tiempos de respuesta al cliente.' },
 ];
@@ -657,7 +630,7 @@ const formacion = [
   { periodo: '2023 – 2026', titulo: 'Técnico Superior en Desarrollo de Aplicaciones Web', lugar: 'IES José María Pérez Pulido',
     desc: 'Java, bases de datos, desarrollo frontend y backend con Laravel, despliegue de aplicaciones.' },
   { periodo: '2020 – 2022', titulo: 'Técnico en Sistemas Microinformáticos y Redes', lugar: 'IES Villa de Mazo',
-    desc: 'Sistemas operativos Windows y Linux, redes locales, hardware y seguridad informática.' },
+    desc: 'Sistemas operativos Windows y Linux, redes locales, hardware y seguridad informática. Incluyó una movilidad Erasmus en Irlanda.' },
 ];
 function pintarHitos(idContenedor, hitos) {
   document.getElementById(idContenedor).innerHTML = hitos.map(h => `
@@ -720,7 +693,7 @@ pintarHitos('lista-formacion', formacion);
       `${g.nombre.padEnd(16)} ${habilidades.filter(h => h.grupo === k).map(h => h.id).join(', ')}`).join('\n'),
     experiencia: () => experiencia.map(e => `• ${e.titulo} — ${e.lugar.replace(/<[^>]+>/g, '')}`).join('\n'),
     formacion: () => formacion.map(f => `• ${f.titulo}${f.enCurso ? ' (en curso)' : ''}`).join('\n'),
-    proyectos: () => proyectos.map(p => `• ${p.nombre.padEnd(22)} ${p.tech}`).join('\n'),
+    proyectos: () => proyectos.map(p => `• ${p.nombre.padEnd(22)} ${p.tags.join(', ')}`).join('\n'),
     contacto: () => 'GitHub   → github.com/AliHurtado01\nLinkedIn → linkedin.com/in/ali-hurtado-a5a32a1b7',
     ls: () => 'sobre-mi.txt  AliHurtado.java  proyectos/  cv.pdf',
     sudo: () => 'Buen intento 😏 Este usuario no está en el archivo sudoers.',
