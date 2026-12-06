@@ -1,6 +1,6 @@
 import { t, cambiarIdioma, IDIOMAS } from '../i18n.js';
 import { grupos, habilidades } from '../data/constelacion.js';
-import { perfil, proyectos, urlGithub, urlLinkedin } from '../data/perfil.js';
+import { perfil, proyectos, urlGithub, urlLinkedin, urlTelefono } from '../data/perfil.js';
 import { escaparHtml } from '../utils/html.js';
 
 // Terminal (easter egg).
@@ -42,6 +42,7 @@ const comandos = {
   contact: () =>
     [
       `Email    → <a href="mailto:${perfil.email}">${perfil.email}</a>`,
+      `Tel      → <a href="${urlTelefono}">${perfil.telefono}</a>`,
       `GitHub   → <a href="${urlGithub}" target="_blank" rel="noopener">${urlGithub.replace('https://', '')}</a>`,
       `LinkedIn → <a href="${urlLinkedin}" target="_blank" rel="noopener">${urlLinkedin.replace('https://', '')}</a>`,
     ].join('\n'),

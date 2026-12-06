@@ -2,6 +2,7 @@
 export const perfil = {
   nombre: 'Ali Hurtado',
   email: 'alihurtado16@gmail.com',
+  telefono: '+34 669 234 224',
   github: 'AliHurtado01',
   linkedin: 'ali-hurtado-a5a32a1b7',
   // CV según idioma: español para "es", inglés para el resto
@@ -11,6 +12,8 @@ export const perfil = {
   },
 };
 
+// Para el enlace tel: quitamos los espacios ("+34 669..." → "tel:+34669...")
+export const urlTelefono = `tel:${perfil.telefono.replaceAll(' ', '')}`;
 export const urlGithub = `https://github.com/${perfil.github}`;
 export const urlLinkedin = `https://linkedin.com/in/${perfil.linkedin}`;
 export const cvSegunIdioma = (idioma) => (idioma === 'es' ? perfil.cv.es : perfil.cv.otros);

@@ -26,6 +26,7 @@ export default {
     titulo: 'El código habla por mí… o casi',
     modoCodigo: 'Modo código',
     modoHumano: 'Modo humano',
+    altFoto: "Foto de Ali Hurtado",
     archivoTexto: 'sobre-mi.txt',
     codigo: `public class AliHurtado extends Desarrollador {
 
