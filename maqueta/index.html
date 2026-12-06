@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Hurtado · Maqueta del nuevo portfolio</title>
+<style>
+  /* ============ VARIABLES DE DISEÑO ============
+     Cielo nocturno azul con tu naranja como acento */
+  :root {
+    --cielo-0: #05070f;
+    --cielo-1: #0b1022;
+    --cielo-2: #141b36;
+    --linea: rgba(255, 255, 255, .08);
+    --naranja: #fa5a00;
+    --naranja-suave: #ff8c42;
+    --texto: #f3efe6;
+    --texto-2: #a9afc4;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cielo-0);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  a { color: inherit; }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+    background: rgba(5, 7, 15, .6);
+    backdrop-filter: blur(10px);           /* efecto cristal esmerilado */
+    border-bottom: 1px solid var(--linea);
+  }
+  nav .logo { font-family: var(--mono); font-weight: 700; }
+  nav .logo span { color: var(--naranja); }
+  nav ul { display: flex; gap: 1.5rem; list-style: none; font-size: .9rem; }
+  nav ul a { text-decoration: none; color: var(--texto-2); transition: color .2s; }
+  nav ul a:hover { color: var(--naranja-suave); }
+  .btn-terminal {
+    font-family: var(--mono); font-size: .8rem;
+    background: transparent; color: var(--texto-2);
+    border: 1px solid var(--linea); border-radius: 8px; padding: .35rem .7rem; cursor: pointer;
+  }
+  .btn-terminal:hover { border-color: var(--naranja); color: var(--texto); }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* ============ HERO ============ */
+  #hero {
+    position: relative; height: 100vh; min-height: 560px;
+    display: grid; place-items: center; text-align: center; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 120%, var(--cielo-2), var(--cielo-0) 70%);
+  }
+  #cielo { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Silueta de montaña: guiño a las cumbres de la isla */
+  #hero .montana {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 22vh; min-height: 120px;
+  }
+  .hero-texto { position: relative; z-index: 2; padding: 0 1rem; }
+  .hero-texto .pre { font-family: var(--mono); color: var(--naranja-suave); font-size: .9rem; letter-spacing: .1em; }
+  .hero-texto h1 { font-size: clamp(2.8rem, 9vw, 6rem); line-height: 1.05; margin: .6rem 0; letter-spacing: -.03em; }
+  .hero-texto h1 span { color: var(--naranja); }
+  .hero-texto .lema { color: var(--texto-2); font-size: clamp(1rem, 2.4vw, 1.25rem); }
+  .hero-ctas { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: .8rem 1.4rem; border-radius: 12px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--linea); transition: transform .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primario { background: var(--naranja); border-color: var(--naranja); color: #fff; box-shadow: 0 8px 30px rgba(250, 90, 0, .3); }
+  .btn.secundario { background: rgba(255, 255, 255, .04); }
+  .scroll-hint { position: absolute; bottom: 1.5rem; z-index: 2; font-family: var(--mono); font-size: .75rem; color: var(--texto-2); }
+
+  /* ============ SECCIONES ============ */
+  section.bloque { padding: 7rem clamp(1rem, 6vw, 6rem); max-width: 1200px; margin: 0 auto; }
+  .etiqueta { font-family: var(--mono); color: var(--naranja); font-size: .85rem; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .3rem 0 1.5rem; letter-spacing: -.02em; }
+  .aparece { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  .aparece.visible { opacity: 1; transform: none; }
+
+  /* ============ SOBRE MÍ: código / humano ============ */
+  .toggle { display: inline-flex; background: var(--cielo-1); border: 1px solid var(--linea); border-radius: 999px; padding: 4px; margin-bottom: 1.5rem; }
+  .toggle button {
+    background: none; border: 0; color: var(--texto-2); padding: .45rem 1rem; border-radius: 999px;
+    cursor: pointer; font-size: .9rem;
+  }
+  .toggle button.activo { background: var(--naranja); color: #fff; }
+  .panel { background: var(--cielo-1); border: 1px solid var(--linea); border-radius: 16px; overflow: hidden; }
+  .panel-barra { display: flex; gap: 6px; align-items: center; padding: .7rem 1rem; border-bottom: 1px solid var(--linea); font-family: var(--mono); font-size: .8rem; color: var(--texto-2); }
+  .punto { width: 11px; height: 11px; border-radius: 50%; background: #3a4060; }
+  .punto:nth-child(1) { background: #ff5f57; } .punto:nth-child(2) { background: #febc2e; } .punto:nth-child(3) { background: #28c840; }
+  .panel-barra .nombre-archivo { margin-left: .8rem; }
+  pre.codigo { padding: 1.5rem; font-family: var(--mono); font-size: clamp(.75rem, 1.6vw, .95rem); line-height: 1.75; overflow-x: auto; }
+  .k { color: #ff8c42; } .t { color: #7dd3fc; } .s { color: #a7f3a0; } .c { color: #5c6385; font-style: italic; } .n { color: #f9a8d4; } .f { color: #fde68a; }
+  .humano { padding: 2rem; font-size: 1.1rem; color: var(--texto-2); display: none; }
+  .humano p + p { margin-top: 1rem; }
+  .humano b { color: var(--texto); }
+  .modo-humano pre.codigo { display: none; }
+  .modo-humano .humano { display: block; }
+
+  /* ============ CONSTELACIÓN ============ */
+  .constelacion-caja { position: relative; height: 560px; background: radial-gradient(circle at 50% 40%, var(--cielo-2), var(--cielo-0) 75%); border: 1px solid var(--linea); border-radius: 20px; overflow: hidden; }
+  #constelacion { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  .tooltip {
+    position: absolute; pointer-events: none; z-index: 3; max-width: 240px;
+    background: rgba(11, 16, 34, .95); border: 1px solid var(--naranja); border-radius: 10px;
+    padding: .7rem .9rem; font-size: .85rem; opacity: 0; transition: opacity .15s;
+  }
+  .tooltip strong { color: var(--naranja-suave); display: block; margin-bottom: .2rem; }
+  .tooltip span { color: var(--texto-2); }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-size: .85rem; color: var(--texto-2); }
+  .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; }
+
+  /* ============ PROYECTOS + MÓVIL ============ */
+  .proyectos { display: grid; grid-template-columns: 320px 1fr; gap: 3rem; align-items: center; }
+  @media (max-width: 860px) { .proyectos { grid-template-columns: 1fr; justify-items: center; } }
+  .movil {
+    width: 280px; height: 570px; border-radius: 44px; padding: 12px;
+    background: #1b1f2e; border: 2px solid #2b3148;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .04) inset;
+    position: relative;
+  }
+  .movil::before { content: ""; position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; background: #000; border-radius: 20px; z-index: 2; }
+  .pantalla { width: 100%; height: 100%; border-radius: 34px; overflow: hidden; position: relative; background: #0f1426; }
+  .pantalla .slide { position: absolute; inset: 0; padding: 56px 18px 18px; transition: opacity .6s, transform .6s; opacity: 0; transform: translateX(30px); }
+  .pantalla .slide.activa { opacity: 1; transform: none; }
+  .app-cabecera { font-weight: 700; font-size: 1.1rem; margin-bottom: .8rem; }
+  .app-mapa { height: 230px; border-radius: 16px; position: relative; overflow: hidden;
+    background: repeating-linear-gradient(35deg, #1c2440 0 18px, #19203a 18px 36px); }
+  .pin { position: absolute; width: 16px; height: 16px; background: var(--naranja); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 0 0 4px rgba(250, 90, 0, .25); }
+  .app-tarjeta { background: #1a2140; border-radius: 12px; padding: .7rem; margin-top: .6rem; font-size: .8rem; color: var(--texto-2); }
+  .app-tarjeta b { color: var(--texto); display: block; }
+  .placeholder-nota { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: .65rem; color: #5c6385; }
+  .lista-proyectos { display: grid; gap: 1rem; }
+  .proyecto { background: var(--cielo-1); border: 1px solid var(--linea); border-radius: 14px; padding: 1.2rem 1.4rem; cursor: pointer; transition: border-color .25s, background .25s; }
+  .proyecto:hover, .proyecto.activo { border-color: var(--naranja); background: #10162d; }
+  .proyecto h3 { font-size: 1.1rem; }
+  .proyecto .tech { font-family: var(--mono); font-size: .75rem; color: var(--naranja-suave); }
+  .proyecto p { color: var(--texto-2); font-size: .9rem; margin-top: .3rem; }
+
+  /* ============ TERMINAL (easter egg) ============ */
+  #terminal {
+    position: fixed; inset: auto 1rem 1rem auto; z-index: 50;
+    width: min(640px, calc(100vw - 2rem)); height: 380px;
+    background: rgba(5, 7, 15, .97); border: 1px solid var(--naranja); border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .7);
+    display: none; flex-direction: column; font-family: var(--mono); font-size: .85rem;
+  }
+  #terminal.abierta { display: flex; }
+  #terminal .salida { flex: 1; overflow-y: auto; padding: 1rem; white-space: pre-wrap; color: #cfd5ea; }
+  #terminal .linea-entrada { display: flex; padding: 0 1rem 1rem; gap: .5rem; }
+  #terminal .prompt { color: var(--naranja); }
+  #terminal input { flex: 1; background: none; border: 0; outline: 0; color: var(--texto); font: inherit; }
+  .acento { color: var(--naranja-suave); }
+
+  footer { text-align: center; padding: 3rem 1rem; color: var(--texto-2); font-size: .85rem; border-top: 1px solid var(--linea); }
+  kbd { font-family: var(--mono); border: 1px solid var(--linea); border-radius: 4px; padding: 0 .35rem; }
+
+  /* Accesibilidad: si el usuario pide menos movimiento, lo respetamos */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .aparece { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ali<span>.</span>hurtado</div>
+  <ul>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+  </ul>
+  <button class="btn-terminal" id="abrir-terminal" title="También con la tecla º o `">&gt;_ terminal</button>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header id="hero">
+  <canvas id="cielo" aria-hidden="true"></canvas>
+  <svg class="montana" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 220 L0 150 L180 110 L320 140 L520 60 L640 90 L760 30 L900 85 L1060 70 L1220 120 L1440 95 L1440 220 Z" fill="#070a16"/>
+    <path d="M0 220 L0 180 L260 150 L460 170 L700 120 L980 160 L1200 140 L1440 170 L1440 220 Z" fill="#05070f"/>
+  </svg>
+  <div class="hero-texto">
+    <p class="pre">// DESARROLLADOR FULL STACK</p>
+    <h1>Ali <span>Hurtado</span></h1>
+    <p class="lema">Desde La Palma, construyendo para la web y el móvil.<br>Java de corazón, Flutter de Erasmus.</p>
+    <div class="hero-ctas">
+      <a class="btn primario" href="#proyectos">Ver proyectos</a>
+      <a class="btn secundario" href="#">Descargar CV</a>
+    </div>
+  </div>
+  <p class="scroll-hint">↓ scroll · mueve el ratón</p>
+</header>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section class="bloque aparece" id="sobre-mi">
+  <p class="etiqueta">01 · sobre mí</p>
+  <h2>El código habla por mí… o casi</h2>
+  <div class="toggle" role="tablist">
+    <button class="activo" data-modo="codigo">&lt;/&gt; Modo código</button>
+    <button data-modo="humano">🙂 Modo humano</button>
+  </div>
+  <div class="panel" id="panel-sobre-mi">
+    <div class="panel-barra"><span class="punto"></span><span class="punto"></span><span class="punto"></span><span class="nombre-archivo">AliHurtado.java</span></div>
+<pre class="codigo"><span class="k">public class</span> <span class="t">AliHurtado</span> <span class="k">extends</span> <span class="t">Desarrollador</span> {
+
+    <span class="k">private final</span> <span class="t">String</span> base    = <span class="s">"La Palma, España"</span>;
+    <span class="k">private final</span> <span class="t">String</span> erasmus = <span class="s">"Francia → Flutter & Dart"</span>;
+
+    <span class="k">private final</span> <span class="t">List</span>&lt;<span class="t">String</span>&gt; stack = <span class="t">List</span>.<span class="f">of</span>(
+        <span class="s">"Java"</span>, <span class="s">"Laravel"</span>, <span class="s">"JavaScript"</span>, <span class="s">"MySQL"</span>, <span class="s">"Flutter"</span>
+    );
+    <span class="k">private final</span> <span class="t">String</span> extra = <span class="s">"Sistemas y redes (SMR)"</span>; <span class="c">// perfil híbrido</span>
+
+    <span class="k">public</span> <span class="t">String</span> <span class="f">resolver</span>(<span class="t">Problema</span> problema) {
+        <span class="k">while</span> (!problema.<span class="f">estaResuelto</span>()) {
+            <span class="f">investigar</span>(problema);   <span class="c">// si no lo sé, lo aprendo</span>
+        }
+        <span class="k">return</span> <span class="s">"Hecho ✔"</span>;
+    }
+}</pre>
+    <div class="humano">
+      <p>Soy desarrollador full stack y vivo en <b>La Palma</b>, la isla donde me he formado y que considero mi casa.</p>
+      <p>Empecé por los <b>sistemas y las redes</b> y acabé enganchado al <b>desarrollo web</b>. Mi lenguaje de cabecera es <b>Java</b>, y trabajo a gusto con Laravel, JavaScript y MySQL. En mi <b>Erasmus en Francia</b> di el salto al móvil: construí con Flutter y Dart una app desde cero y la publiqué en App Store y Google Play.</p>
+      <p>Mi regla es simple: si no sé hacer algo, lo investigo hasta que funciona.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONSTELACIÓN ================= -->
+<section class="bloque aparece" id="habilidades">
+  <p class="etiqueta">02 · habilidades</p>
+  <h2>Mi constelación</h2>
+  <p style="color:var(--texto-2);margin:-0.8rem 0 1.5rem">Cuanto más brilla la estrella, más la uso. Pasa el ratón por encima.</p>
+  <div class="constelacion-caja">
+    <canvas id="constelacion"></canvas>
+    <div class="tooltip" id="tooltip"></div>
+  </div>
+  <div class="leyenda" id="leyenda"></div>
+</section>
+
+<!-- ================= PROYECTOS ================= -->
+<section class="bloque aparece" id="proyectos">
+  <p class="etiqueta">03 · proyectos</p>
+  <h2>Cosas que he construido</h2>
+  <div class="proyectos">
+    <div class="movil" aria-label="Vista previa del proyecto">
+      <div class="pantalla" id="pantalla"></div>
+    </div>
+    <div class="lista-proyectos" id="lista-proyectos"></div>
+  </div>
+</section>
+
+<footer>
+  Maqueta de diseño · Prueba a pulsar <kbd>º</kbd> o <kbd>`</kbd> para abrir la terminal
+</footer>
+
+<!-- ================= TERMINAL ================= -->
+<div id="terminal" role="dialog" aria-label="Terminal">
+  <div class="panel-barra"><span class="punto"></span><span class="punto"></span><span class="punto"></span><span class="nombre-archivo">ali@lapalma: ~</span></div>
+  <div class="salida" id="salida"></div>
+  <div class="linea-entrada"><span class="prompt">ali@lapalma:~$</span><input id="entrada" autocomplete="off" spellcheck="false" aria-label="Comando"></div>
+</div>
+
+<script>
+const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =========================================================
+   1. CIELO ESTRELLADO (hero)
+   Idea: generamos N estrellas con posición, tamaño y "profundidad".
+   En cada frame las dibujamos desplazadas según el ratón * profundidad
+   → las cercanas se mueven más que las lejanas = efecto parallax.
+   ========================================================= */
+(function cielo() {
+  const canvas = document.getElementById('cielo');
+  const ctx = canvas.getContext('2d');
+  let estrellas = [], ancho, alto, ratonX = 0, ratonY = 0, fugaz = null;
+
+  function redimensionar() {
+    const dpr = window.devicePixelRatio || 1;          // nitidez en pantallas retina
+    ancho = canvas.clientWidth; alto = canvas.clientHeight;
+    canvas.width = ancho * dpr; canvas.height = alto * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cantidad = Math.floor(ancho * alto / 3500);  // densidad proporcional al tamaño
+    estrellas = Array.from({ length: cantidad }, () => ({
+      x: Math.random() * ancho,
+      y: Math.random() * alto,
+      r: Math.random() * 1.4 + 0.2,
+      profundidad: Math.random(),                      // 0 = lejos, 1 = cerca
+      fase: Math.random() * Math.PI * 2                 // para el parpadeo
+    }));
+  }
+
+  window.addEventListener('mousemove', e => {
+    ratonX = (e.clientX / innerWidth - 0.5);            // de -0.5 a 0.5
+    ratonY = (e.clientY / innerHeight - 0.5);
+  });
+
+  function dibujar(t) {
+    ctx.clearRect(0, 0, ancho, alto);
+    for (const s of estrellas) {
+      const brillo = 0.5 + 0.5 * Math.sin(t / 900 + s.fase);
+      const x = s.x - ratonX * 40 * s.profundidad;
+      const y = s.y - ratonY * 40 * s.profundidad;
+      ctx.globalAlpha = 0.3 + brillo * 0.7;
+      ctx.fillStyle = s.profundidad > 0.95 ? '#ffb27a' : '#ffffff';
+      ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    // De vez en cuando, una estrella fugaz
+    if (!fugaz && Math.random() < 0.004) fugaz = { x: Math.random() * ancho, y: Math.random() * alto * 0.4, vida: 1 };
+    if (fugaz) {
+      ctx.globalAlpha = fugaz.vida;
+      const grad = ctx.createLinearGradient(fugaz.x, fugaz.y, fugaz.x - 90, fugaz.y - 30);
+      grad.addColorStop(0, '#fff'); grad.addColorStop(1, 'transparent');
+      ctx.strokeStyle = grad; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(fugaz.x, fugaz.y); ctx.lineTo(fugaz.x - 90, fugaz.y - 30); ctx.stroke();
+      fugaz.x += 9; fugaz.y += 3; fugaz.vida -= 0.02;
+      if (fugaz.vida <= 0) fugaz = null;
+    }
+    ctx.globalAlpha = 1;
+    if (!reducirMovimiento) requestAnimationFrame(dibujar);
+  }
+
+  redimensionar();
+  addEventListener('resize', redimensionar);
+  requestAnimationFrame(dibujar);
+})();
+
+/* =========================================================
+   2. SOBRE MÍ: alternar modo código / humano
+   ========================================================= */
+document.querySelectorAll('.toggle button').forEach(boton => {
+  boton.addEventListener('click', () => {
+    document.querySelectorAll('.toggle button').forEach(b => b.classList.remove('activo'));
+    boton.classList.add('activo');
+    const panel = document.getElementById('panel-sobre-mi');
+    const humano = boton.dataset.modo === 'humano';
+    panel.classList.toggle('modo-humano', humano);
+    panel.querySelector('.nombre-archivo').textContent = humano ? 'sobre-mi.txt' : 'AliHurtado.java';
+  });
+});
+
+/* =========================================================
+   3. APARICIÓN AL HACER SCROLL
+   IntersectionObserver avisa cuando un elemento entra en pantalla:
+   mucho más eficiente que escuchar el evento 'scroll' y calcular a mano.
+   ========================================================= */
+const observador = new IntersectionObserver(entradas => {
+  entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observador.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.aparece').forEach(el => observador.observe(el));
+
+/* =========================================================
+   4. CONSTELACIÓN DE HABILIDADES
+   Datos → nodos (estrellas) agrupados por categoría + enlaces.
+   "nivel" (0-1) controla tamaño y brillo: Java es la más grande.
+   ========================================================= */
+const grupos = {
+  backend:  { nombre: 'Backend & BBDD', color: '#ff8c42', centro: [0.25, 0.32] },
+  frontend: { nombre: 'Frontend',       color: '#7dd3fc', centro: [0.72, 0.30] },
+  movil:    { nombre: 'Móvil',          color: '#a7f3a0', centro: [0.70, 0.74] },
+  sistemas: { nombre: 'Sistemas',       color: '#d8b4fe', centro: [0.26, 0.75] },
+};
+const habilidades = [
+  { id: 'Java',       grupo: 'backend',  nivel: 1.0,  nota: 'Mi lenguaje principal. POO durante todo el ciclo DAW.' },
+  { id: 'PHP',        grupo: 'backend',  nivel: 0.75, nota: 'BibliotecaOnline, Mercadillos La Palma.' },
+  { id: 'Laravel',    grupo: 'backend',  nivel: 0.8,  nota: 'Mercadillos La Palma (proyecto final de clase).' },
+  { id: 'MySQL',      grupo: 'backend',  nivel: 0.75, nota: 'Diseño de BBDD relacionales.' },
+  { id: 'API REST',   grupo: 'backend',  nivel: 0.6,  nota: 'Consumo y creación de APIs.' },
+  { id: 'JavaScript', grupo: 'frontend', nivel: 0.8,  nota: 'CriptoConverter, este portfolio.' },
+  { id: 'HTML/CSS',   grupo: 'frontend', nivel: 0.85, nota: 'Base de todo: Proyecto LDN, portfolio...' },
+  { id: 'Tailwind',   grupo: 'frontend', nivel: 0.65, nota: 'Portfolio personal.' },
+  { id: 'Vue',        grupo: 'frontend', nivel: 0.45, nota: 'Visto en el ciclo DAW.' },
+  { id: 'React',      grupo: 'frontend', nivel: 0.45, nota: 'Visto en el ciclo DAW.' },
+  { id: 'Flutter',    grupo: 'movil',    nivel: 0.65, nota: 'Dealheure — Erasmus en Francia.' },
+  { id: 'Dart',       grupo: 'movil',    nivel: 0.6,  nota: 'Aprendido durante el Erasmus.' },
+  { id: 'Riverpod',   grupo: 'movil',    nivel: 0.5,  nota: 'Gestión de estado en Dealheure.' },
+  { id: 'Firebase',   grupo: 'movil',    nivel: 0.55, nota: 'Backend de Dealheure.' },
+  { id: 'Linux',      grupo: 'sistemas', nivel: 0.7,  nota: 'SMR: administración de sistemas.' },
+  { id: 'Redes',      grupo: 'sistemas', nivel: 0.7,  nota: 'SMR: LAN/WAN, servicios de red.' },
+  { id: 'Git',        grupo: 'sistemas', nivel: 0.7,  nota: 'En todos mis proyectos.' },
+  { id: 'N8N',        grupo: 'sistemas', nivel: 0.55, nota: 'Automatizaciones y chatbots en Fiordland Travels.' },
+];
+// Enlaces entre estrellas: dentro del grupo y algunos "puentes" entre grupos
+const enlaces = [
+  ['Java','PHP'],['PHP','Laravel'],['Laravel','MySQL'],['MySQL','API REST'],['API REST','Java'],
+  ['JavaScript','HTML/CSS'],['HTML/CSS','Tailwind'],['JavaScript','Vue'],['JavaScript','React'],
+  ['Flutter','Dart'],['Flutter','Riverpod'],['Flutter','Firebase'],
+  ['Linux','Redes'],['Linux','Git'],['Git','N8N'],
+  ['Java','Dart'],['API REST','JavaScript'],['API REST','Flutter'],['N8N','API REST'],
+];
+
+(function constelacion() {
+  const canvas = document.getElementById('constelacion');
+  const ctx = canvas.getContext('2d');
+  const tooltip = document.getElementById('tooltip');
+  let ancho, alto, hover = null, raton = { x: -999, y: -999 };
+
+  // Leyenda generada a partir de los datos (no la escribimos a mano)
+  document.getElementById('leyenda').innerHTML = Object.values(grupos)
+    .map(g => `<span><i style="background:${g.color}"></i>${g.nombre}</span>`).join('');
+
+  // Colocamos cada estrella en círculo alrededor del centro de su grupo
+  function colocar() {
+    const dpr = window.devicePixelRatio || 1;
+    ancho = canvas.clientWidth; alto = canvas.clientHeight;
+    canvas.width = ancho * dpr; canvas.height = alto * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const radio = Math.min(ancho, alto) * 0.17;
+    for (const [clave, g] of Object.entries(grupos)) {
+      const miembros = habilidades.filter(h => h.grupo === clave);
+      miembros.forEach((h, i) => {
+        const angulo = (i / miembros.length) * Math.PI * 2 + clave.length; // rotación distinta por grupo
+        const r = i === 0 ? 0 : radio;                                       // la principal, en el centro
+        h.x = g.centro[0] * ancho + Math.cos(angulo) * r;
+        h.y = g.centro[1] * alto + Math.sin(angulo) * r * 0.8;
+        h.fase ??= Math.random() * 6;
+      });
+    }
+  }
+  const porId = id => habilidades.find(h => h.id === id);
+
+  canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    raton = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  });
+  canvas.addEventListener('mouseleave', () => { raton = { x: -999, y: -999 }; });
+
+  function dibujar(t) {
+    ctx.clearRect(0, 0, ancho, alto);
+
+    // ¿Qué estrella está bajo el ratón? (distancia euclídea)
+    hover = habilidades.find(h => Math.hypot(h.x - raton.x, h.y - raton.y) < 10 + h.nivel * 14) || null;
+    const vecinos = new Set();
+    if (hover) enlaces.forEach(([a, b]) => { if (a === hover.id) vecinos.add(b); if (b === hover.id) vecinos.add(a); });
+
+    // Líneas
+    for (const [a, b] of enlaces) {
+      const A = porId(a), B = porId(b);
+      const activo = hover && (a === hover.id || b === hover.id);
+      ctx.strokeStyle = activo ? 'rgba(250,90,0,.9)' : 'rgba(255,255,255,.12)';
+      ctx.lineWidth = activo ? 1.6 : 1;
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+    }
+
+    // Estrellas
+    for (const h of habilidades) {
+      const color = grupos[h.grupo].color;
+      const atenuada = hover && h !== hover && !vecinos.has(h.id);
+      const parpadeo = reducirMovimiento ? 1 : 0.85 + 0.15 * Math.sin(t / 600 + h.fase);
+      const r = (3 + h.nivel * 7) * parpadeo * (h === hover ? 1.3 : 1);
+
+      ctx.globalAlpha = atenuada ? 0.25 : 1;
+      const halo = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, r * 4);
+      halo.addColorStop(0, color + 'aa'); halo.addColorStop(1, 'transparent');
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(h.x, h.y, r * 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, r * 0.55, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = h === hover ? '#fff' : 'rgba(243,239,230,.8)';
+      ctx.font = `${h.nivel > 0.9 ? 700 : 500} ${11 + h.nivel * 4}px system-ui`;
+      ctx.textAlign = 'center';
+      ctx.fillText(h.id, h.x, h.y + r * 2 + 14);
+    }
+    ctx.globalAlpha = 1;
+
+    // Tooltip
+    if (hover) {
+      tooltip.innerHTML = `<strong>${hover.id}</strong><span>${hover.nota}</span>`;
+      tooltip.style.left = Math.min(hover.x + 18, ancho - 250) + 'px';
+      tooltip.style.top = (hover.y - 20) + 'px';
+      tooltip.style.opacity = 1;
+    } else tooltip.style.opacity = 0;
+
+    requestAnimationFrame(dibujar);
+  }
+
+  colocar();
+  addEventListener('resize', colocar);
+  requestAnimationFrame(dibujar);
+})();
+
+/* =========================================================
+   5. PROYECTOS EN EL MÓVIL
+   Al pasar por un proyecto, cambia la "pantalla" del móvil.
+   (Las pantallas son marcadores: aquí irán capturas/vídeos reales)
+   ========================================================= */
+const proyectos = [
+  { nombre: 'Dealheure', tech: 'Flutter · Dart · Riverpod · Firebase', desc: 'App iOS/Android con geolocalización y Google Maps. Erasmus en Francia.',
+    pantalla: `<div class="app-cabecera">📍 Ofertas cerca</div>
+      <div class="app-mapa"><span class="pin" style="top:40%;left:30%"></span><span class="pin" style="top:60%;left:62%"></span><span class="pin" style="top:25%;left:70%"></span></div>
+      <div class="app-tarjeta"><b>Café du Port</b>-20 % · a 300 m</div>
+      <div class="app-tarjeta"><b>Boulangerie Martin</b>2x1 · a 650 m</div>` },
+  { nombre: 'Mercadillos La Palma', tech: 'Laravel · PHP · MySQL · Blade', desc: 'Plataforma para consultar mercadillos de la isla, horarios y productos.',
+    pantalla: `<div class="app-cabecera">🧺 Mercadillos</div>
+      <div class="app-tarjeta"><b>Mercadillo del Agricultor</b>Sábado · 08:00–14:00</div>
+      <div class="app-tarjeta"><b>Mercadillo de Puntagorda</b>Domingo · 10:00–15:00</div>
+      <div class="app-tarjeta"><b>Mercadillo de Los Llanos</b>Sábado · 09:00–13:00</div>` },
+  { nombre: 'CriptoConverter', tech: 'JavaScript · API', desc: 'Calculadora de conversión con precios de criptomonedas en tiempo real.',
+    pantalla: `<div class="app-cabecera">₿ Conversor</div>
+      <div class="app-tarjeta"><b>1 BTC</b>≈ datos en vivo desde la API</div>
+      <div class="app-tarjeta"><b>1 ETH</b>≈ datos en vivo desde la API</div>` },
+  { nombre: 'BibliotecaOnline', tech: 'PHP · AJAX', desc: 'Biblioteca de videojuegos: añadir, votar y consultar con AJAX.',
+    pantalla: `<div class="app-cabecera">🎮 Biblioteca</div>
+      <div class="app-tarjeta"><b>Juego 1</b>★★★★☆</div><div class="app-tarjeta"><b>Juego 2</b>★★★☆☆</div>` },
+];
+(function proyectosMovil() {
+  const pantalla = document.getElementById('pantalla');
+  const lista = document.getElementById('lista-proyectos');
+  pantalla.innerHTML = proyectos.map((p, i) =>
+    `<div class="slide ${i === 0 ? 'activa' : ''}">${p.pantalla}<p class="placeholder-nota">[ aquí irá una captura real ]</p></div>`).join('');
+  lista.innerHTML = proyectos.map((p, i) =>
+    `<div class="proyecto ${i === 0 ? 'activo' : ''}" data-i="${i}"><h3>${p.nombre}</h3><p class="tech">${p.tech}</p><p>${p.desc}</p></div>`).join('');
+
+  const slides = pantalla.querySelectorAll('.slide');
+  lista.querySelectorAll('.proyecto').forEach(tarjeta => {
+    const mostrar = () => {
+      lista.querySelectorAll('.proyecto').forEach(t => t.classList.remove('activo'));
+      slides.forEach(s => s.classList.remove('activa'));
+      tarjeta.classList.add('activo');
+      slides[tarjeta.dataset.i].classList.add('activa');
+    };
+    tarjeta.addEventListener('mouseenter', mostrar);
+    tarjeta.addEventListener('click', mostrar);
+  });
+})();
+
+/* =========================================================
+   6. TERMINAL (easter egg)
+   Un objeto "comandos" donde cada clave es un comando y su valor
+   una función que devuelve el texto. Añadir comandos = añadir claves.
+   ========================================================= */
+(function terminal() {
+  const term = document.getElementById('terminal');
+  const salida = document.getElementById('salida');
+  const entrada = document.getElementById('entrada');
+  const historial = []; let posHistorial = 0;
+
+  const comandos = {
+    help: () => `Comandos disponibles:
+  <span class="acento">whoami</span>      quién soy
+  <span class="acento">skills</span>      mis habilidades
+  <span class="acento">proyectos</span>   lo que he construido
+  <span class="acento">contacto</span>    cómo encontrarme
+  <span class="acento">clear</span>       limpiar pantalla
+  <span class="acento">exit</span>        cerrar terminal`,
+    whoami: () => 'Ali Hurtado · Desarrollador Full Stack · Java ☕ · La Palma 🌋',
+    skills: () => Object.entries(grupos).map(([k, g]) =>
+      `${g.nombre.padEnd(16)} ${habilidades.filter(h => h.grupo === k).map(h => h.id).join(', ')}`).join('\n'),
+    proyectos: () => proyectos.map(p => `• ${p.nombre.padEnd(22)} ${p.tech}`).join('\n'),
+    contacto: () => 'GitHub   → github.com/AliHurtado01\nLinkedIn → linkedin.com/in/ali-hurtado-a5a32a1b7',
+    ls: () => 'sobre-mi.txt  AliHurtado.java  proyectos/  cv.pdf',
+    sudo: () => 'Buen intento 😏 Este usuario no está en el archivo sudoers.',
+    clear: () => { salida.innerHTML = ''; return null; },
+    exit: () => { cerrar(); return null; },
+  };
+
+  function escribir(html) { salida.innerHTML += html + '\n'; salida.scrollTop = salida.scrollHeight; }
+  function abrir() {
+    term.classList.add('abierta'); entrada.focus();
+    if (!salida.innerHTML) escribir('Bienvenido 👋 Escribe <span class="acento">help</span> para empezar.\n');
+  }
+  function cerrar() { term.classList.remove('abierta'); }
+
+  entrada.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const cmd = entrada.value.trim().toLowerCase();
+      entrada.value = '';
+      if (!cmd) return;
+      historial.push(cmd); posHistorial = historial.length;
+      escribir(`<span class="prompt">ali@lapalma:~$</span> ${cmd}`);
+      const fn = comandos[cmd];
+      const res = fn ? fn() : `comando no encontrado: ${cmd}. Prueba con <span class="acento">help</span>`;
+      if (res !== null) escribir(res + '\n');
+    } else if (e.key === 'ArrowUp') {          // historial como en una terminal real
+      posHistorial = Math.max(0, posHistorial - 1); entrada.value = historial[posHistorial] || '';
+    } else if (e.key === 'ArrowDown') {
+      posHistorial = Math.min(historial.length, posHistorial + 1); entrada.value = historial[posHistorial] || '';
+    } else if (e.key === 'Escape') cerrar();
+  });
+
+  document.getElementById('abrir-terminal').addEventListener('click', abrir);
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'º' || e.key === '`') && document.activeElement !== entrada) { e.preventDefault(); term.classList.contains('abierta') ? cerrar() : abrir(); }
+  });
+})();
+</script>
+</body>
+</html>
