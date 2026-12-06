@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- seo:inicio — en el build, plugins/prerender.js sustituye este bloque por el SEO
+         completo de cada idioma (canonical, hreflang, Open Graph, datos estructurados) -->
     <title>Ali Hurtado · Desarrollador Full Stack</title>
     <meta name="description" content="Portfolio de Ali Hurtado, desarrollador full stack con base en La Palma (Canarias). Java, Laravel, JavaScript, Flutter y ciberseguridad." />
+    <!-- seo:fin -->
     <meta name="theme-color" content="#05070f" />
     <link rel="icon" type="image/png" href="/docs/favicon.png" />
-
-    <!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp...) -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://alihurtado.com/" />
-    <meta property="og:title" content="Ali Hurtado · Desarrollador Full Stack" />
-    <meta property="og:description" content="Java, Laravel, JavaScript, Flutter y ciberseguridad. Con base en La Palma (Canarias)." />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
     <script type="module" src="/src/main.js"></script>
+    <!-- Sin JavaScript, las secciones no "aparecen" con la animación: las mostramos directamente -->
+    <noscript><style>.aparece { opacity: 1; transform: none; }</style></noscript>
   </head>
 
   <body>
@@ -70,11 +70,5 @@
     <div class="cursor-halo" aria-hidden="true"></div>
     <div class="cursor-estrella" aria-hidden="true"></div>
 
-    <noscript>
-      <p style="padding: 6rem 1rem; text-align: center">
-        Esta web necesita JavaScript. · This site needs JavaScript.<br />
-        <a href="/docs/CV Ali Hurtado.pdf">CV (ES)</a> · <a href="/docs/CV Ali Hurtado English.pdf">CV (EN)</a>
-      </p>
-    </noscript>
   </body>
 </html>

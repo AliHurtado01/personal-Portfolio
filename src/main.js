@@ -1,14 +1,8 @@
 // Punto de entrada: Vite empieza por aquí y sigue todos los imports.
 import './styles.css';
-import { t, idioma, alCambiarIdioma, cambiarIdioma, aplicarMeta } from './i18n.js';
-
-import { pintarNav } from './secciones/nav.js';
-import { pintarHero } from './secciones/hero.js';
-import { pintarSobreMi, cambiarModo } from './secciones/sobreMi.js';
-import { pintarExperiencia } from './secciones/experiencia.js';
-import { pintarHabilidades } from './secciones/habilidades.js';
-import { pintarProyectos } from './secciones/proyectos.js';
-import { pintarContacto } from './secciones/contacto.js';
+import { t, idioma, alCambiarIdioma, cambiarIdioma, aplicarMeta, sincronizarUrl } from './i18n.js';
+import { htmlSecciones } from './secciones/index.js';
+import { htmlSobreMi } from './secciones/sobreMi.js';
 
 import { iniciarCielo } from './efectos/cielo.js';
 import { iniciarConstelacion, actualizarTextosConstelacion } from './efectos/constelacion.js';
@@ -17,21 +11,28 @@ import { iniciarTerminal, abrirTerminal, actualizarTextosTerminal } from './efec
 import { pintarStatsGithub } from './efectos/github.js';
 import { iniciarAparicion, iniciarBrilloTarjetas } from './efectos/interacciones.js';
 
-// 1. Todo lo que tiene TEXTO se pinta aquí, y se vuelve a pintar al cambiar de idioma
+// Estado de "Sobre mí" (código o humano): vive aquí para conservarse al cambiar de idioma
+let modoSobreMi = 'codigo';
+
+// 1. Todo lo que tiene TEXTO se pinta aquí, y se vuelve a pintar al cambiar de idioma.
+//    El HTML llega ya pre-renderizado desde el build; pintarlo otra vez es barato y
+//    garantiza que coincide con el idioma real (por ejemplo, si el visitante eligió otro antes).
 function pintarTodo(textos = t()) {
-  const codigo = idioma();
-  pintarNav(textos);
-  pintarHero(textos, codigo);
-  pintarSobreMi(textos);
-  pintarExperiencia(textos);
-  pintarHabilidades(textos);
-  pintarProyectos(textos);
-  pintarContacto(textos, codigo);
+  for (const [id, html] of Object.entries(htmlSecciones(textos, idioma(), modoSobreMi))) {
+    document.getElementById(id).innerHTML = html;
+  }
   pintarStatsGithub(textos);
   actualizarTextosConstelacion(textos);
   actualizarTextosTerminal(textos);
 }
 
+function cambiarModo(nuevo) {
+  if (nuevo === modoSobreMi) return;
+  modoSobreMi = nuevo;
+  document.getElementById('sobre-mi').innerHTML = htmlSobreMi(t(), modoSobreMi); // solo esta sección
+}
+
+sincronizarUrl(); // si entró por "/" pero había elegido inglés antes → la URL pasa a "/en/"
 aplicarMeta();
 pintarTodo();
 alCambiarIdioma(pintarTodo); // patrón observador: "avísame cuando cambie el idioma"
@@ -48,8 +49,12 @@ iniciarBrilloTarjetas();
 //    Si pusiéramos addEventListener en cada botón, al repintar (cambio de idioma)
 //    esos botones se destruyen y habría que volver a enlazarlos.
 document.addEventListener('click', (e) => {
-  const botonIdioma = e.target.closest('[data-idioma]');
-  if (botonIdioma) cambiarIdioma(botonIdioma.dataset.idioma);
+  // Ctrl/Cmd + clic o clic central: dejamos que el navegador abra la otra versión en una pestaña nueva
+  const enlaceIdioma = e.target.closest('[data-idioma]');
+  if (enlaceIdioma && !(e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0)) {
+    e.preventDefault();
+    cambiarIdioma(enlaceIdioma.dataset.idioma);
+  }
 
   const botonModo = e.target.closest('[data-modo]');
   if (botonModo) cambiarModo(botonModo.dataset.modo);

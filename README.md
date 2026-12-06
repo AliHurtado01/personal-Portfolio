@@ -13,6 +13,7 @@ Portfolio personal con estética de **cielo nocturno**, inspirado en el cielo de
 - **Terminal oculta**: se abre con <kbd>º</kbd> o <kbd>`</kbd> y acepta `help`, `whoami`, `skills`, `lang en`…
 - **Accesibilidad**: respeta `prefers-reduced-motion`, tiene foco visible con teclado y textos alternativos.
 - **Rendimiento**: las animaciones se pausan cuando no están en pantalla.
+- **SEO**: cada idioma tiene su URL (`/`, `/en/`, `/fr/`, `/de/`) con el contenido pre-renderizado en el HTML, `hreflang`, datos estructurados (schema.org), sitemap y una imagen de vista previa para redes sociales.
 
 ## 🛠️ Tecnologías
 
@@ -26,7 +27,8 @@ Portfolio personal con estética de **cielo nocturno**, inspirado en el cielo de
 
 ```
 ├── index.html              # Esqueleto de la página (sin textos)
-├── public/docs/            # CVs, favicon y foto (se copian tal cual)
+├── public/                 # Se copia tal cual: CVs y foto (docs/), imágenes para redes (og/), robots.txt
+├── plugins/prerender.js    # Al hacer build: HTML por idioma con su SEO + sitemap.xml
 ├── src/
 │   ├── main.js             # Punto de entrada: conecta todo
 │   ├── styles.css          # Tailwind + tema + componentes
@@ -35,7 +37,7 @@ Portfolio personal con estética de **cielo nocturno**, inspirado en el cielo de
 │   │   ├── es.js en.js fr.js de.js   # TODOS los textos, uno por idioma
 │   │   ├── perfil.js                 # Datos personales y proyectos
 │   │   └── constelacion.js           # Estrellas, grupos y conexiones
-│   ├── secciones/          # Una función por sección que pinta su HTML
+│   ├── secciones/          # Una función por sección que DEVUELVE su HTML (navegador y build)
 │   ├── efectos/            # Cielo, constelación, cursor, terminal, GitHub...
 │   └── utils/              # Escapar HTML, resaltar Java, bucles de animación
 └── netlify.toml            # Configuración de build para Netlify
@@ -61,6 +63,8 @@ npm run preview  # sirve dist/ para comprobarla antes de publicar
 | Un proyecto | `src/data/perfil.js` (+ sus textos en cada idioma) |
 | Colores | bloque `@theme` en `src/styles.css` |
 | Un comando de la terminal | objeto `comandos` en `src/efectos/terminal.js` |
+| Título y descripción para Google | `meta` en `src/data/es.js` (y los otros idiomas) |
+| Imagen al compartir el enlace | `public/og/` (una por idioma, 1200×630) |
 
 ## 📬 Contacto
 
