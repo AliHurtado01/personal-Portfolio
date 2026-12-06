@@ -69,4 +69,4 @@ npm run preview  # sirve dist/ para comprobarla antes de publicar
 ## 📬 Contacto
 
 - GitHub: [AliHurtado01](https://github.com/AliHurtado01)
-- LinkedIn: [Ali Hurtado](https://linkedin.com/in/ali-hurtado-a5a32a1b7)
+- LinkedIn: [Ali Hurtado](https://www.linkedin.com/in/alihurtado/)
