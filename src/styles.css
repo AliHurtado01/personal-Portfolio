@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ============================================================
+   TEMA: cada variable --color-X genera utilidades de Tailwind
+   (text-X, bg-X, border-X, fill-X...). Por ejemplo --color-naranja → text-naranja
+   ============================================================ */
+@theme {
+  --color-cielo-0: #05070f;
+  --color-cielo-1: #0b1022;
+  --color-cielo-2: #141b36;
+  --color-linea: rgb(255 255 255 / 0.08);
+  --color-naranja: #fa5a00;
+  --color-naranja-suave: #ff8c42;
+  --color-texto: #f3efe6;
+  --color-texto-2: #a9afc4;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    @apply bg-cielo-0 text-texto antialiased;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--color-naranja); color: #fff; }
+  /* Foco visible para quien navega con teclado */
+  :focus-visible { outline: 2px solid var(--color-naranja-suave); outline-offset: 3px; border-radius: 6px; }
+  kbd { @apply rounded border border-linea px-1.5 font-mono; }
+}
+
+@layer components {
+  /* ---------- NAV ---------- */
+  #nav {
+    @apply fixed inset-x-0 top-0 z-20 flex items-center justify-between px-4 py-3 sm:px-8 lg:px-12;
+    background: rgb(5 7 15 / 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-linea);
+  }
+  .logo { @apply font-mono font-bold no-underline; }
+  .logo span { color: var(--color-naranja); }
+  .nav-enlace { @apply text-texto-2 no-underline transition-colors hover:text-naranja-suave; }
+  .selector-idioma { @apply flex rounded-lg border border-linea p-0.5; }
+  .selector-idioma button {
+    @apply cursor-pointer rounded-md px-2 py-1 font-mono text-xs text-texto-2 transition-colors hover:text-texto;
+  }
+  .selector-idioma button[aria-pressed="true"] { @apply bg-naranja text-white; }
+  .btn-terminal {
+    @apply cursor-pointer rounded-lg border border-linea px-2.5 py-1 font-mono text-sm text-texto-2 transition-colors;
+  }
+  .btn-terminal:hover { @apply border-naranja text-texto; }
+
+  /* ---------- BOTONES ---------- */
+  .btn {
+    @apply inline-block rounded-xl border border-linea px-5 py-3 font-semibold no-underline transition-transform hover:-translate-y-0.5;
+  }
+  .btn-primario { @apply border-naranja bg-naranja text-white; box-shadow: 0 8px 30px rgb(250 90 0 / 0.3); }
+  .btn-secundario { background: rgb(255 255 255 / 0.04); }
+
+  /* ---------- HERO ---------- */
+  #hero {
+    @apply relative grid h-svh min-h-[560px] place-items-center overflow-hidden text-center;
+    background: radial-gradient(ellipse at 50% 120%, var(--color-cielo-2), var(--color-cielo-0) 70%);
+  }
+  #cielo { @apply absolute inset-0 size-full; }
+  .montana { @apply absolute bottom-0 left-0 h-[22vh] min-h-[120px] w-full; }
+  #hero-texto { @apply relative z-[2] px-4; animation: entrada 1s ease both; }
+  #hero-pista { @apply absolute bottom-6 z-[2] font-mono text-xs text-texto-2; }
+  @media (pointer: coarse) { #hero-pista { display: none; } } /* en táctil no hay ratón que mover */
+
+  /* ---------- SECCIONES ---------- */
+  .bloque { @apply mx-auto max-w-6xl px-4 py-24 sm:px-10 lg:py-28; }
+  .etiqueta { @apply font-mono text-sm text-naranja; }
+  .titulo-seccion { @apply mt-1 mb-6 text-3xl font-bold tracking-tight sm:text-4xl; }
+  .aparece { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .aparece.visible { opacity: 1; transform: none; }
+
+  /* ---------- SOBRE MÍ ---------- */
+  .toggle { @apply mb-6 inline-flex rounded-full border border-linea bg-cielo-1 p-1; }
+  .toggle button {
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-sm text-texto-2 transition-colors;
+  }
+  .toggle button[aria-pressed="true"] { @apply bg-naranja text-white; }
+  .panel { @apply overflow-hidden rounded-2xl border border-linea bg-cielo-1; }
+  .panel-barra { @apply flex items-center gap-1.5 border-b border-linea px-4 py-3 font-mono text-xs text-texto-2; }
+  .punto { @apply size-[11px] rounded-full; }
+  .punto:nth-child(1) { background: #ff5f57; }
+  .punto:nth-child(2) { background: #febc2e; }
+  .punto:nth-child(3) { background: #28c840; }
+  .codigo { @apply overflow-x-auto p-6 font-mono text-xs leading-7 sm:text-sm lg:text-base; }
+  .tk-clave { color: #ff8c42; }
+  .tk-tipo { color: #7dd3fc; }
+  .tk-cadena { color: #a7f3a0; }
+  .tk-numero { color: #f9a8d4; }
+  .tk-metodo { color: #fde68a; }
+  .tk-comentario { color: #5c6385; font-style: italic; }
+  .humano { @apply space-y-4 p-6 text-base text-texto-2 sm:p-8 sm:text-lg; }
+  .humano b { @apply text-texto; }
+
+  /* Foto completa en un marco redondeado, con una luz que recorre el borde */
+  .foto-marco { @apply relative m-0 size-[260px] justify-self-center lg:mt-16 lg:justify-self-start; }
+  .foto-marco img {
+    @apply size-full rounded-3xl border-4 border-cielo-0 object-cover;
+    box-shadow: 0 0 0 2px var(--color-naranja), 0 0 45px rgb(250 90 0 / 0.3);
+  }
+  .marco {
+    @apply pointer-events-none absolute -inset-3 rounded-[2rem] border border-dashed;
+    border-color: rgb(255 255 255 / 0.18);
+  }
+  /* La luz: un degradado cónico con una "cola de cometa" que gira cambiando su ángulo.
+     La máscara deja ver el degradado SOLO en el borde (resta el contenido al total),
+     así parece una luz viajando por el marco aunque nada esté rotando. */
+  .marco::after {
+    content: "";
+    @apply absolute -inset-px rounded-[inherit];
+    padding: 3px;
+    background: conic-gradient(from var(--angulo), transparent 0deg 290deg, rgb(255 140 66 / 0.85) 340deg, #fff 360deg);
+    /* Dos capas de máscara: una recortada al content-box y otra a todo el elemento.
+       "exclude" deja visible solo la diferencia entre ambas → el anillo del padding (3px).
+       Se usan longhands: el shorthand "mask" resetearía mask-composite. */
+    mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+    animation: recorrer-borde 7s linear infinite;
+  }
+
+  /* ---------- LÍNEA DE TIEMPO ---------- */
+  .linea-tiempo { @apply relative pl-7; }
+  /* La línea vertical "crece" (scaleY 0 → 1) cuando la sección se hace visible */
+  .linea-tiempo::before {
+    content: "";
+    @apply absolute top-1.5 bottom-1.5 left-1.5 w-0.5;
+    background: linear-gradient(var(--color-naranja), transparent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1.4s ease 0.2s;
+  }
+  .visible .linea-tiempo::before { transform: scaleY(1); }
+  .hito { @apply relative mb-7; }
+  .hito::before {
+    content: "";
+    @apply absolute top-1.5 size-3 rounded-full border-2 border-naranja bg-cielo-0;
+    left: calc(-1.75rem + 1px);
+  }
+  .hito.en-curso::before { @apply bg-naranja; box-shadow: 0 0 0 5px rgb(250 90 0 / 0.2); }
+  .chip-curso {
+    @apply ml-2 inline-block rounded-full border px-2 py-px align-middle font-mono text-[0.7rem] text-naranja-suave;
+    background: rgb(250 90 0 / 0.15);
+    border-color: rgb(250 90 0 / 0.4);
+  }
+
+  /* ---------- CONSTELACIÓN ---------- */
+  .constelacion-caja {
+    @apply relative h-[760px] overflow-hidden rounded-3xl border border-linea sm:h-[560px];
+    background: radial-gradient(circle at 50% 40%, var(--color-cielo-2), var(--color-cielo-0) 75%);
+  }
+  #constelacion { @apply block size-full; }
+  .tooltip {
+    @apply pointer-events-none absolute z-[3] max-w-[240px] rounded-lg border border-naranja px-3.5 py-2.5 text-sm opacity-0 transition-opacity duration-150;
+    background: rgb(11 16 34 / 0.95);
+  }
+  .tooltip strong { @apply mb-0.5 block text-naranja-suave; }
+  .tooltip span { @apply text-texto-2; }
+  #leyenda { @apply mt-4 flex flex-wrap gap-4 text-sm text-texto-2; }
+  #leyenda i { @apply mr-1.5 inline-block size-2.5 rounded-full; }
+
+  /* ---------- PROYECTOS ---------- */
+  .proyecto {
+    @apply relative flex flex-col overflow-hidden rounded-2xl border border-linea bg-cielo-1 p-6 transition duration-300 hover:-translate-y-1;
+  }
+  .proyecto:hover { border-color: rgb(250 90 0 / 0.6); }
+  /* Brillo que sigue al ratón: el JS actualiza --x / --y */
+  .proyecto::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(300px circle at var(--x, 50%) var(--y, 50%), rgb(250 90 0 / 0.14), transparent 60%);
+  }
+  .proyecto:hover::before { @apply opacity-100; }
+  .tag {
+    @apply rounded-md border px-2 py-0.5 font-mono text-xs text-naranja-suave;
+    background: rgb(250 90 0 / 0.08);
+    border-color: rgb(250 90 0 / 0.25);
+  }
+  .enlace-repo { @apply font-mono text-sm text-texto no-underline; }
+  a.enlace-repo:hover { @apply text-naranja-suave; }
+  .github-card {
+    @apply mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-linea px-6 py-5 no-underline transition duration-300 hover:-translate-y-1 hover:border-naranja;
+    background: linear-gradient(120deg, #10162d, #1a1230);
+  }
+
+  /* ---------- CONTACTO / FOOTER ---------- */
+  #contacto { @apply text-center; }
+  .dato-contacto {
+    @apply inline-flex items-center gap-2 rounded-full border border-linea bg-cielo-1 px-4 py-2 font-mono text-sm no-underline transition-colors;
+  }
+  .dato-contacto svg { @apply text-naranja-suave; }
+  .dato-contacto:hover { @apply border-naranja text-white; }
+  #footer { @apply border-t border-linea px-4 py-10 text-center text-sm text-texto-2; }
+
+  /* ---------- TERMINAL ---------- */
+  #terminal {
+    @apply fixed right-4 bottom-4 z-50 hidden h-[380px] w-[min(640px,calc(100vw-2rem))] flex-col rounded-2xl border border-naranja font-mono text-sm;
+    background: rgb(5 7 15 / 0.97);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.7);
+  }
+  #terminal.abierta { @apply flex; }
+  #cerrar-terminal { @apply ml-auto cursor-pointer px-1 text-texto-2 hover:text-texto; }
+  #salida { @apply flex-1 overflow-y-auto p-4 whitespace-pre-wrap text-[#cfd5ea]; }
+  #salida a { @apply text-naranja-suave; }
+  .linea-entrada { @apply flex gap-2 px-4 pb-4; }
+  .prompt { @apply text-naranja; }
+  .acento { @apply text-naranja-suave; }
+  #entrada { @apply flex-1 border-0 bg-transparent text-texto outline-none; }
+
+  /* ---------- CURSOR ESTELAR (solo con ratón) ---------- */
+  .cursor-estrella, .cursor-halo, #estela { @apply pointer-events-none fixed z-[9999] hidden; }
+  #estela { @apply inset-0 size-full; }
+  .cursor-estrella {
+    @apply top-0 left-0 -mt-[3px] -ml-[3px] size-1.5 rounded-full bg-white;
+    box-shadow: 0 0 8px 2px rgb(255 255 255 / 0.8), 0 0 18px 4px rgb(255 140 66 / 0.45);
+  }
+  .cursor-halo {
+    @apply top-0 left-0 -mt-[17px] -ml-[17px] size-[34px] rounded-full border;
+    border-color: rgb(255 255 255 / 0.35);
+    transition: width 0.25s, height 0.25s, margin 0.25s, border-color 0.25s, background 0.25s;
+  }
+  .cursor-halo.sobre-enlace {
+    @apply -mt-7 -ml-7 size-14 border-naranja;
+    background: rgb(250 90 0 / 0.08);
+  }
+  .cursor-halo.pulsado { @apply -mt-[11px] -ml-[11px] size-[22px]; }
+  @media (pointer: fine) {
+    .cursor-activo, .cursor-activo a, .cursor-activo button { cursor: none; }
+    .cursor-activo input { cursor: text; }
+    .cursor-activo .cursor-estrella, .cursor-activo .cursor-halo, .cursor-activo #estela { display: block; }
+    .cursor-fuera .cursor-estrella, .cursor-fuera .cursor-halo { opacity: 0; }
+  }
+}
+
+/* @property registra --angulo como un ÁNGULO de verdad: así el navegador sabe
+   interpolarlo de 0deg a 360deg. Una variable CSS normal no se puede animar. */
+@property --angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes recorrer-borde {
+  to { --angulo: 360deg; }
+}
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Accesibilidad: si el usuario pide menos movimiento, lo respetamos */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .aparece { opacity: 1; transform: none; }
+}
