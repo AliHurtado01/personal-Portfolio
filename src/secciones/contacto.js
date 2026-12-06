@@ -6,6 +6,7 @@ const ICONO_TELEFONO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="no
 export function pintarContacto(t, idioma) {
   const c = t.contacto;
   document.getElementById('contacto').innerHTML = `
+    <p class="etiqueta">${c.etiqueta}</p>
     <h2 class="titulo-seccion text-4xl sm:text-6xl">${c.titulo}</h2>
     <p class="mx-auto mb-8 max-w-lg text-texto-2">${c.sub}</p>
     <div class="mb-8 flex flex-wrap justify-center gap-3">

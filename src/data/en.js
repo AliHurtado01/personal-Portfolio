@@ -22,6 +22,7 @@ export default {
     pista: '↓ scroll · move your mouse',
   },
   sobreMi: {
+    etiqueta: 'about me',
     titulo: 'My code speaks for me… almost',
     modoCodigo: 'Code mode',
     modoHumano: 'Human mode',
@@ -53,6 +54,7 @@ export default {
     ],
   },
   experiencia: {
+    etiqueta: 'experience',
     titulo: "Where I've worked and what I've studied",
     colTrabajo: '// experience',
     colFormacion: '// education',
@@ -94,6 +96,7 @@ export default {
     ],
   },
   habilidades: {
+    etiqueta: 'skills',
     titulo: 'My constellation',
     subtitulo: 'The bigger and brighter the star, the better I know it. Hover over or tap a star to see what I do with it.',
     grupos: {
@@ -137,6 +140,7 @@ export default {
     },
   },
   proyectos: {
+    etiqueta: 'projects',
     titulo: "Things I've built",
     verCodigo: 'View code →',
     textos: {
@@ -162,6 +166,7 @@ export default {
     },
   },
   contacto: {
+    etiqueta: 'contact',
     titulo: "Let's talk",
     sub: "I'm open to new opportunities. Write to me and I'll get back to you as soon as possible.",
     email: 'Send email',

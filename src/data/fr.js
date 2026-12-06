@@ -22,6 +22,7 @@ export default {
     pista: '↓ défiler · bougez la souris',
   },
   sobreMi: {
+    etiqueta: 'à propos',
     titulo: 'Mon code parle pour moi… ou presque',
     modoCodigo: 'Mode code',
     modoHumano: 'Mode humain',
@@ -53,6 +54,7 @@ export default {
     ],
   },
   experiencia: {
+    etiqueta: 'expérience',
     titulo: "Où j'ai travaillé et ce que j'ai étudié",
     colTrabajo: '// expérience',
     colFormacion: '// formation',
@@ -94,6 +96,7 @@ export default {
     ],
   },
   habilidades: {
+    etiqueta: 'compétences',
     titulo: 'Ma constellation',
     subtitulo: "Plus l'étoile est grande et brillante, mieux je la maîtrise. Survolez ou touchez une étoile pour voir ce que j'en fais.",
     grupos: {
@@ -137,6 +140,7 @@ export default {
     },
   },
   proyectos: {
+    etiqueta: 'projets',
     titulo: "Ce que j'ai construit",
     verCodigo: 'Voir le code →',
     textos: {
@@ -162,6 +166,7 @@ export default {
     },
   },
   contacto: {
+    etiqueta: 'contact',
     titulo: 'On en parle ?',
     sub: 'Je suis ouvert à de nouvelles opportunités. Écrivez-moi et je vous répondrai dès que possible.',
     email: 'Envoyer un e-mail',
