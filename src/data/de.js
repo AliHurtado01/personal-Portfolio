@@ -22,7 +22,7 @@ export default {
     pista: '↓ scrollen · Maus bewegen',
   },
   sobreMi: {
-    etiqueta: 'über mich',
+    etiqueta: 'Über mich',
     titulo: 'Mein Code spricht für mich … fast',
     modoCodigo: 'Code-Modus',
     modoHumano: 'Mensch-Modus',
@@ -54,7 +54,7 @@ export default {
     ],
   },
   experiencia: {
-    etiqueta: 'erfahrung',
+    etiqueta: 'Erfahrung',
     titulo: 'Wo ich gearbeitet und was ich gelernt habe',
     colTrabajo: '// erfahrung',
     colFormacion: '// ausbildung',
@@ -96,7 +96,7 @@ export default {
     ],
   },
   habilidades: {
-    etiqueta: 'fähigkeiten',
+    etiqueta: 'Fähigkeiten',
     titulo: 'Meine Konstellation',
     subtitulo: 'Je größer und heller der Stern, desto besser beherrsche ich es. Fahren Sie mit der Maus über einen Stern oder tippen Sie ihn an, um zu sehen, was ich damit mache.',
     grupos: {
@@ -140,7 +140,7 @@ export default {
     },
   },
   proyectos: {
-    etiqueta: 'projekte',
+    etiqueta: 'Projekte',
     titulo: 'Was ich gebaut habe',
     verCodigo: 'Code ansehen →',
     textos: {
@@ -166,7 +166,7 @@ export default {
     },
   },
   contacto: {
-    etiqueta: 'kontakt',
+    etiqueta: 'Kontakt',
     titulo: 'Lassen Sie uns reden',
     sub: 'Ich bin offen für neue Möglichkeiten. Schreiben Sie mir, ich antworte so schnell wie möglich.',
     email: 'E-Mail senden',

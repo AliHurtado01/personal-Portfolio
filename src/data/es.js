@@ -22,7 +22,7 @@ export default {
     pista: '↓ scroll · mueve el ratón',
   },
   sobreMi: {
-    etiqueta: 'sobre mí',
+    etiqueta: 'Sobre mí',
     titulo: 'El código habla por mí… o casi',
     modoCodigo: 'Modo código',
     modoHumano: 'Modo humano',
@@ -54,7 +54,7 @@ export default {
     ],
   },
   experiencia: {
-    etiqueta: 'experiencia',
+    etiqueta: 'Experiencia',
     titulo: 'Dónde he trabajado y qué he estudiado',
     colTrabajo: '// experiencia',
     colFormacion: '// formación',
@@ -96,7 +96,7 @@ export default {
     ],
   },
   habilidades: {
-    etiqueta: 'habilidades',
+    etiqueta: 'Habilidades',
     titulo: 'Mi constelación',
     subtitulo: 'Cuanto más grande y brillante es la estrella, más la domino. Pasa el ratón o toca una estrella para ver qué hago con ella.',
     grupos: {
@@ -135,7 +135,7 @@ export default {
     },
   },
   proyectos: {
-    etiqueta: 'proyectos',
+    etiqueta: 'Proyectos',
     titulo: 'Cosas que he construido',
     verCodigo: 'Ver código →',
     textos: {
@@ -161,7 +161,7 @@ export default {
     },
   },
   contacto: {
-    etiqueta: 'contacto',
+    etiqueta: 'Contacto',
     titulo: '¿Hablamos?',
     sub: 'Estoy abierto a nuevas oportunidades. Escríbeme y te respondo lo antes posible.',
     email: 'Enviar email',
